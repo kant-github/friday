@@ -1,0 +1,16 @@
+{
+    "extends": "@friday/typescript-config/react.json",
+    "compilerOptions": {
+        "module": "esnext",
+        "jsx": "react-jsx",
+        "incremental": true,
+        "types": ["node"],
+        "plugins": [{ "name": "next" }],
+        "baseUrl": ".",
+        "paths": {
+            "@/*": ["./src/*"]
+        }
+    },
+    "include": ["next-env.d.ts", "**/*.ts", "**/*.tsx", ".next/types/**/*.ts"],
+    "exclude": ["node_modules", ".next"]
+}

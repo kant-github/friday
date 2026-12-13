@@ -1,0 +1,39 @@
+{
+    "name": "cli",
+    "module": "index.tsx",
+    "type": "module",
+    "private": true,
+    "bin": {
+        "friday": "./index.tsx"
+    },
+    "prettier": "@friday/prettier-config",
+    "scripts": {
+        "dev": "bun run ./index.tsx",
+        "watch": "bun run --watch ./index.tsx",
+        "lint": "eslint .",
+        "lint:fix": "eslint . --fix",
+        "format": "prettier --write .",
+        "format:check": "prettier --check .",
+        "typecheck": "tsc --noEmit"
+    },
+    "dependencies": {
+        "@ai-sdk/openai": "^4.0.134",
+        "ai": "^7.1.5",
+        "chalk": "^6.0.1",
+        "commander": "^15.1.0",
+        "fast-glob": "^3.3.3",
+        "ink": "^8.0.0",
+        "react": "^19.3.1",
+        "zod": "^4.6.7"
+    },
+    "devDependencies": {
+        "@friday/eslint-config": "workspace:*",
+        "@friday/prettier-config": "workspace:*",
+        "@friday/typescript-config": "workspace:*",
+        "@types/bun": "^1.4.5",
+        "@types/react": "^19.3.3",
+        "eslint": "^10.17.0",
+        "prettier": "^3.10.2",
+        "typescript": "^5"
+    }
+}

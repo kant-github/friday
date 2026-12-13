@@ -1,41 +1,26 @@
 {
     "name": "friday",
-    "module": "index.tsx",
-    "type": "module",
-    "bin": {
-        "friday": "./index.tsx"
-    },
     "private": true,
+    "type": "module",
+    "packageManager": "bun@1.3.2",
+    "workspaces": [
+        "apps/*",
+        "packages/*"
+    ],
+    "prettier": "@friday/prettier-config",
     "scripts": {
-        "lint": "eslint .",
-        "dev": "bun run ./index.tsx",
-        "watch": "bun run --watch ./index.tsx",
-        "lint:fix": "eslint . --fix",
-        "format": "prettier --write .",
-        "format:check": "prettier --check ."
+        "dev": "turbo run dev --filter=web",
+        "cli": "bun run --cwd apps/cli dev",
+        "build": "turbo run build",
+        "lint": "turbo run lint",
+        "lint:fix": "turbo run lint:fix",
+        "typecheck": "turbo run typecheck",
+        "format": "turbo run format && prettier --write \"*.{json,md}\" packages",
+        "format:check": "turbo run format:check && prettier --check \"*.{json,md}\" packages"
     },
     "devDependencies": {
-        "@eslint/js": "^10.0.1",
-        "@types/bun": "^1.4.5",
-        "@types/react": "^19.3.3",
-        "eslint": "^10.17.0",
-        "eslint-config-prettier": "^10.2.0",
-        "eslint-plugin-react-hooks": "^7.1.1",
-        "globals": "^17.15.0",
+        "@friday/prettier-config": "workspace:*",
         "prettier": "^3.10.2",
-        "typescript-eslint": "^8.75.0"
-    },
-    "peerDependencies": {
-        "typescript": "^5"
-    },
-    "dependencies": {
-        "@ai-sdk/openai": "^4.0.134",
-        "ai": "^7.1.5",
-        "chalk": "^6.0.1",
-        "commander": "^15.1.0",
-        "fast-glob": "^3.3.3",
-        "ink": "^8.0.0",
-        "react": "^19.3.1",
-        "zod": "^4.6.7"
+        "turbo": "^2.11.14"
     }
 }

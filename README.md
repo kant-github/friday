@@ -1,15 +1,32 @@
 # friday
 
-To install dependencies:
+A Turborepo with two apps:
+
+- `apps/cli` — the Friday coding agent for the terminal
+- `apps/web` — the Friday website
+
+Install:
 
 ```bash
 bun install
 ```
 
-To run:
+Run the website:
 
 ```bash
-bun run index.tsx
+bun run dev
 ```
 
-This project was created using `bun init` in bun v1.3.2. [Bun](https://bun.com) is a fast all-in-one JavaScript runtime.
+Run the CLI (it reads `apps/cli/.env`):
+
+```bash
+bun run cli
+```
+
+Check everything:
+
+```bash
+bun run lint
+bun run typecheck
+bun run build
+```

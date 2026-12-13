@@ -1,0 +1,88 @@
+"use client";
+
+import { useState } from "react";
+import { FaqItem, type FaqEntry } from "./faq_item";
+import { Accordion } from "@/components/ui/accordion";
+import { SectionFrame, ContentGrid } from "@/components/ui/section_frame";
+import { Text } from "@/components/ui/text";
+import { install_command, install_note } from "@/components/ui/install_command";
+import { site } from "@/lib/site";
+import { RevealGroup } from "@/components/motion/reveal_group";
+import { RevealText } from "@/components/motion/reveal_text";
+
+const faq_entries: FaqEntry[] = [
+    {
+        id: "what",
+        question: `What is ${site.name}?`,
+        answer: `${site.name} is an AI harness that runs in your terminal. A harness is everything around the model: the loop, the tools it can use, and the connectors to your other apps. It works like OpenAI's Codex CLI, but it is written in TypeScript on Bun.`,
+    },
+    {
+        id: "frontend",
+        question: "Why is it built for frontend work?",
+        answer: `Frontend work needs more than code. It needs the design, your components, and a look at the result. ${site.name} is growing toward all three: a Figma connector, a feel for your stack, and a browser preview.`,
+    },
+    {
+        id: "connectors",
+        question: "Which connectors will it have?",
+        answer: "Figma comes first, so you can turn a frame into components. After that, MCP servers, so you can plug in the other tools your team already uses.",
+    },
+    {
+        id: "install",
+        question: `How do I install ${site.name}?`,
+        answer: `Run ${install_command} in your terminal. ${install_note}.`,
+    },
+    {
+        id: "model",
+        question: "Which model does it use?",
+        answer: `${site.name} talks to OpenAI models through your ChatGPT account, the same way Codex CLI does. You choose the model with FRIDAY_MODEL in your .env file.`,
+    },
+    {
+        id: "privacy",
+        question: "Where does my code go?",
+        answer: `Your code stays on your machine. Only your messages, and the parts of files that ${site.name} reads, are sent to the model to get an answer.`,
+    },
+    {
+        id: "ready",
+        question: "Is it ready for daily work?",
+        answer: `Not yet. ${site.name} grows in small steps, and each step is tested before the next one starts. Follow the timeline to see what is live today.`,
+    },
+];
+
+export function FaqSection() {
+    const [open_ids, set_open_ids] = useState<string[]>([]);
+    return (
+        <SectionFrame
+            id="faq"
+            container_class_name="pt-40 pb-30 sm:pt-50 sm:pb-40"
+        >
+            <ContentGrid>
+                <Text
+                    as="h2"
+                    size="title"
+                    wrap="balance"
+                    className="col-span-full mb-12 px-(--inset) lg:col-span-4 lg:mb-0"
+                >
+                    <RevealText text="Frequently asked questions" />
+                </Text>
+                <div className="col-span-full px-(--inset) lg:col-span-8">
+                    <Accordion
+                        type="multiple"
+                        value={open_ids}
+                        onValueChange={set_open_ids}
+                        className="flow-root"
+                    >
+                        <RevealGroup stagger={0.05} amount={0.1}>
+                            {faq_entries.map((entry) => (
+                                <FaqItem
+                                    key={entry.id}
+                                    entry={entry}
+                                    is_open={open_ids.includes(entry.id)}
+                                />
+                            ))}
+                        </RevealGroup>
+                    </Accordion>
+                </div>
+            </ContentGrid>
+        </SectionFrame>
+    );
+}
