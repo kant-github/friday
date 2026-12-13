@@ -52,6 +52,6 @@ export class StoryTime {
 
     spinner_frame() {
         const frames = "⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏";
-        return frames[Math.floor(this.now / 80) % frames.length];
+        return frames.charAt(Math.floor(this.now / 80) % frames.length);
     }
 }
