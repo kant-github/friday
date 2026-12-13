@@ -11,7 +11,7 @@ export default class ModelClient {
             baseURL: ModelClient.CODEX_BASE_URL,
             apiKey: env.CODEX_ACCESS_TOKEN,
             headers: {
-                "chatpt-account-id": env.CODEX_ACCOUNT_ID,
+                "chatgpt-account-id": env.CODEX_ACCOUNT_ID,
             },
         });
     }
