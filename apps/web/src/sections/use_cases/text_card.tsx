@@ -31,12 +31,7 @@ export function TextCard({ feature, coming_label }: TextCardProps) {
                         label={coming_label}
                     />
                 </div>
-                <Text
-                    as="h3"
-                    size="lead"
-                    strong
-                    wrap="balance"
-                >
+                <Text as="h3" size="lead" strong wrap="balance">
                     {feature.title}
                 </Text>
                 <Text

@@ -42,7 +42,10 @@ export function ClipOverlay({ clip }: ClipOverlayProps) {
                         "absolute top-0 left-0 rounded-[2px] border-[1.5px] border-violet-600 shadow-[0_0_0_9999px_rgb(15_14_13/22%)]",
                         clip.snapped ? "border-solid" : "border-dashed",
                     )}
-                    style={{ width: `${size * 100}%`, height: `${size * 100}%` }}
+                    style={{
+                        width: `${size * 100}%`,
+                        height: `${size * 100}%`,
+                    }}
                 >
                     <span
                         className="absolute inset-0 bg-white"

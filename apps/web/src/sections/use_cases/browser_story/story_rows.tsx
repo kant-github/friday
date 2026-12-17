@@ -63,7 +63,13 @@ type StepLineProps = {
     extra?: ReactNode;
 };
 
-export function StepLine({ done, spinner, verb, target, extra }: StepLineProps) {
+export function StepLine({
+    done,
+    spinner,
+    verb,
+    target,
+    extra,
+}: StepLineProps) {
     return (
         <div className="flex min-w-0">
             <span

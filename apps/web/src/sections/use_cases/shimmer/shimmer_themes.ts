@@ -7,7 +7,8 @@ export type ShimmerTheme = {
     glint_direction: readonly [number, number];
 };
 
-export type ShimmerThemeName = "bubbles" | "aurora" | "swirl" | "ripples";
+export type ShimmerThemeName =
+    "bubbles" | "aurora" | "swirl" | "ripples" | "prism";
 
 const bubbles: ShimmerTheme = {
     palette: {
@@ -109,10 +110,10 @@ const swirl: ShimmerTheme = {
 
 const ripples: ShimmerTheme = {
     palette: {
-        deep: [0.56, 0.36, 0.04],
-        mid: [0.9, 0.66, 0.13],
-        haze: [0.965, 0.865, 0.56],
-        light: [0.992, 0.968, 0.89],
+        deep: [0.08, 0.31, 0.185],
+        mid: [0.17, 0.445, 0.29],
+        haze: [0.65, 0.715, 0.68],
+        light: [0.93, 0.942, 0.935],
     },
     shape: `
     vec2 warp = vec2(
@@ -147,9 +148,36 @@ const ripples: ShimmerTheme = {
     glint_direction: [1.0, 0.6],
 };
 
+const prism: ShimmerTheme = {
+    palette: {
+        deep: [0.86, 0.86, 0.86],
+        mid: [0.6, 0.6, 0.6],
+        haze: [0.74, 0.74, 0.74],
+        light: [0.89, 0.89, 0.89],
+    },
+    shape: `
+    vec2 warp = vec2(
+        fbm(p * 1.1 + vec2(6.1, 2.4)),
+        fbm(p * 1.1 + vec2(1.8, 8.3))
+    );
+    float clouds = fbm(p * 1.4 + warp * 1.5);
+    float sweep = uv.x * 0.52 + (uv.y - 0.5) * 0.08;
+    float glow = orb(uv, vec2(0.62, 0.92), 6.0);
+    return 0.08 + sweep + (clouds - 0.5) * 0.4 + glow * 0.16;
+`,
+    motion: `
+    float drift = sin(tau * (uv.y * 1.1 + phase));
+    float sway = sin(tau * (p.x * 0.7 - phase * 2.0) + uv.y * 2.0);
+    float swell = sin(tau * (p.x * 0.5 + uv.y * 0.8 - phase * 2.0));
+    return vec3(sway * 0.55, drift * 0.35, swell * 0.6);
+`,
+    glint_direction: [1.0, 0.35],
+};
+
 export const shimmer_themes: Record<ShimmerThemeName, ShimmerTheme> = {
     bubbles,
     aurora,
     swirl,
     ripples,
+    prism,
 };

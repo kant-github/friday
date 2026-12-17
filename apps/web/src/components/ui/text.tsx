@@ -30,6 +30,7 @@ type TextProps = {
     trim?: boolean;
     wrap?: "balance" | "pretty";
     center?: boolean;
+    aria_label?: string;
     className?: string;
     children: ReactNode;
 };
@@ -42,11 +43,13 @@ export function Text({
     trim = true,
     wrap,
     center,
+    aria_label,
     className,
     children,
 }: TextProps) {
     return (
         <Tag
+            aria-label={aria_label}
             className={cn(
                 size_classes[size],
                 tone_classes[tone],

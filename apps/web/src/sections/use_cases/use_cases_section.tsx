@@ -14,6 +14,7 @@ import { site } from "@/lib/site";
 import { CodeVisual, type CodeToken } from "./code_visual";
 import { UseCaseCard, type UseCase } from "./use_case_card";
 import { BrowserStoryVisual } from "./browser_story/browser_story_visual";
+import { GuideBookVisual } from "./guide_book/guide_book_visual";
 import { ShimmerBackdrop } from "./shimmer/shimmer_backdrop";
 import { TextCard, type TextFeature } from "./text_card";
 
@@ -24,43 +25,46 @@ const install_tokens: CodeToken[] = install_command
 const learn_more_label = "Learn more";
 const coming_label = "Coming soon";
 
-const cards: UseCase[] = [
-    {
-        id: "install",
-        title: "Install in one command",
-        body: `Paste one line in your terminal. ${site.name} sets itself up, and you can start a session right away.`,
-        tool: { name: "curl", availability: "live" },
-        metric: install_note,
-        href: "#install",
-        theme: "ripples",
-        command: install_tokens,
-    },
-];
+type FeatureEntry =
+    | { kind: "text"; feature: TextFeature }
+    | { kind: "media"; use_case: UseCase };
 
-const text_features: TextFeature[] = [
-    {
-        id: "design",
-        eyebrow: "Design partner",
-        availability: "live",
-        title: "Knows good frontend design out of the box",
-        body: `Built-in skills guide every component ${site.name} writes, so your UI looks designed, not just working.`,
-        tags: [
-            "Layout",
-            "Typography",
-            "Color",
-            "Motion",
-            "Accessibility",
-            "Responsive",
-        ],
-    },
-    {
-        id: "figma",
-        eyebrow: "Figma connector",
-        availability: "coming",
-        title: "Connect Figma and build from the real design",
-        body: `${site.name} reads your frames, layers, and styles, then writes components that match them.`,
-        tags: ["Frames", "Variables", "Styles", "Components"],
-    },
+const design_card: UseCase = {
+    id: "design",
+    title: "Knows good frontend design out of the box",
+    body: `Built-in skills guide every component ${site.name} writes, so your UI looks designed, not just working.`,
+    tool: { name: "design skills", availability: "live" },
+    metric: "Layout, type, color, and motion",
+    href: "#how-it-works",
+    theme: "prism",
+    scene: "guide",
+    scene_title: "Frontend Design Guide",
+};
+
+const figma_feature: TextFeature = {
+    id: "figma",
+    eyebrow: "Figma connector",
+    availability: "coming",
+    title: "Connect Figma and build from the real design",
+    body: `${site.name} reads your frames, layers, and styles, then writes components that match them.`,
+    tags: ["Frames", "Variables", "Styles", "Components"],
+};
+
+const install_card: UseCase = {
+    id: "install",
+    title: "Install in one command",
+    body: `Paste one line in your terminal. ${site.name} sets itself up, and you can start a session right away.`,
+    tool: { name: "curl", availability: "live" },
+    metric: install_note,
+    href: "#install",
+    theme: "ripples",
+    command: install_tokens,
+};
+
+const entries: FeatureEntry[] = [
+    { kind: "media", use_case: install_card },
+    { kind: "media", use_case: design_card },
+    { kind: "text", feature: figma_feature },
 ];
 
 function card_background(use_case: UseCase) {
@@ -78,6 +82,9 @@ function card_background(use_case: UseCase) {
 function card_visual(use_case: UseCase) {
     if (use_case.scene === "browser") {
         return <BrowserStoryVisual />;
+    }
+    if (use_case.scene === "guide" && use_case.scene_title) {
+        return <GuideBookVisual title={use_case.scene_title} />;
     }
     if (!use_case.command) {
         return undefined;
@@ -108,23 +115,24 @@ export function UseCasesSection() {
             </div>
             <Reveal distance={24} amount={0.15} blur={false}>
                 <ul className="-mx-px grid grid-cols-1 gap-(--gutter) px-(--gutter) sm:grid-cols-2 lg:grid-cols-3">
-                    {text_features.map((feature) => (
-                        <TextCard
-                            key={feature.id}
-                            feature={feature}
-                            coming_label={coming_label}
-                        />
-                    ))}
-                    {cards.map((use_case) => (
-                        <UseCaseCard
-                            key={use_case.id}
-                            use_case={use_case}
-                            learn_more_label={learn_more_label}
-                            coming_label={coming_label}
-                            background={card_background(use_case)}
-                            visual={card_visual(use_case)}
-                        />
-                    ))}
+                    {entries.map((entry) =>
+                        entry.kind === "text" ? (
+                            <TextCard
+                                key={entry.feature.id}
+                                feature={entry.feature}
+                                coming_label={coming_label}
+                            />
+                        ) : (
+                            <UseCaseCard
+                                key={entry.use_case.id}
+                                use_case={entry.use_case}
+                                learn_more_label={learn_more_label}
+                                coming_label={coming_label}
+                                background={card_background(entry.use_case)}
+                                visual={card_visual(entry.use_case)}
+                            />
+                        ),
+                    )}
                 </ul>
             </Reveal>
         </SectionFrame>

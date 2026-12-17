@@ -1,5 +1,3 @@
-import { Button } from "@/components/ui/button";
-import { HeadingBand } from "@/components/ui/section_heading";
 import { site } from "@/lib/site";
 import type { Resource } from "./resource_card";
 import { ResourceFan } from "./resource_fan";
@@ -50,17 +48,5 @@ const resources: Resource[] = [
 ];
 
 export function ResourcesSection() {
-    return (
-        <>
-            <HeadingBand
-                title={`Notes from building ${site.name}`}
-                actions={
-                    <Button variant="dark" href={site.github_url}>
-                        Read the source
-                    </Button>
-                }
-            />
-            <ResourceFan items={resources} />
-        </>
-    );
+    return <ResourceFan items={resources} />;
 }

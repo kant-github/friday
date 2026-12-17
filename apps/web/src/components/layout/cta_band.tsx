@@ -24,8 +24,8 @@ export function CtaBand() {
                 delay={0.3}
                 className="mx-auto flex max-w-full flex-none flex-wrap justify-center gap-x-2 gap-y-3 px-(--inset) lg:mx-0 lg:justify-start"
             >
-                <InstallCommand />
-                <Button variant="dark" href={site.github_url}>
+                <InstallCommand tone="dark" />
+                <Button variant="light" href={site.github_url}>
                     View on GitHub
                 </Button>
             </Reveal>

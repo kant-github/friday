@@ -171,7 +171,10 @@ export function BrowserStoryVisual() {
                                     •
                                 </span>
                                 <span className="min-w-0">
-                                    {time.typed(story.answer_text, story.answer)}
+                                    {time.typed(
+                                        story.answer_text,
+                                        story.answer,
+                                    )}
                                     {time.active(story.answer) && <Cursor />}
                                 </span>
                             </div>

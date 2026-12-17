@@ -13,7 +13,8 @@ export type UseCase = {
     metric: string;
     href: string;
     theme?: ShimmerThemeName;
-    scene?: "browser";
+    scene?: "browser" | "guide";
+    scene_title?: string;
     command?: CodeToken[];
 };
 
@@ -34,7 +35,7 @@ export function UseCaseCard({
 }: UseCaseCardProps) {
     return (
         <li className="flex min-w-0 flex-col overflow-hidden rounded-[0.75rem] bg-stone pb-[calc(var(--inset)+0.5rem)] ring-[0.5px] ring-black/[0.125] sm:rounded-card">
-            <div className="@container relative isolate grid aspect-[1.1/1] w-full grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden p-(--inset)">
+            <div className="@container relative isolate grid aspect-[3/2] w-full grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden p-(--inset)">
                 {background}
                 {visual}
             </div>
@@ -47,7 +48,7 @@ export function UseCaseCard({
                 </Text>
             </div>
             <div className="mt-auto px-(--inset) pt-6">
-                <div className="border-t-[0.5px] border-divider pt-(--inset)">
+                <div>
                     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2.5">
                         <ToolTag
                             tool={use_case.tool}
