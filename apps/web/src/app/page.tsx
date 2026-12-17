@@ -1,4 +1,5 @@
 import { MotionProvider } from "@/components/motion/motion_provider";
+import { SmoothScroll } from "@/components/motion/smooth_scroll";
 import { AnnouncementBar } from "@/components/layout/announcement_bar";
 import { ContentSheet } from "@/components/layout/content_sheet";
 import { FooterReveal } from "@/components/layout/footer_reveal";
@@ -16,6 +17,7 @@ import { UseCasesSection } from "@/sections/use_cases/use_cases_section";
 export default function HomePage() {
     return (
         <MotionProvider>
+            <SmoothScroll />
             <AnnouncementBar />
             <SiteHeader />
             <main>
