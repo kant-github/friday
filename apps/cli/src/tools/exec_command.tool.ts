@@ -70,8 +70,3 @@ export default class ExecCommandTool implements Tool {
         return `${header.join("\n")}\n${truncate_middle(output, budget)}`;
     }
 }
-
-const exec = new ExecCommandTool();
-console.log(
-    await exec.run({ cmd: "tree", workdir: "./", max_output_tokens: 1700 }),
-);

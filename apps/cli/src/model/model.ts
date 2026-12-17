@@ -1,9 +1,10 @@
 import { createOpenAI, type OpenAIProvider } from "@ai-sdk/openai";
 import type { Env } from "../cfg/env.config";
+import instructions from "../prompts/instructions.md" with { type: "text" };
 
 export default class ModelClient {
     static readonly CODEX_BASE_URL = "https://chatgpt.com/backend-api/codex";
-    static readonly INSTRUCTIONS = "You are Friday, a helpful coding agent.";
+    static readonly INSTRUCTIONS = instructions;
     private provider: OpenAIProvider;
 
     constructor(private readonly env: Env) {

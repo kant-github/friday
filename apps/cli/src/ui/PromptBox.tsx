@@ -19,7 +19,10 @@ export default function PromptBox({
 
     useInput((input, key) => {
         if (key.return) {
-            if (value.trim()) onSubmit?.(value);
+            if (value.trim()) {
+                onSubmit?.(value);
+                setValue("");
+            }
             return;
         }
         if (key.backspace || key.delete) {

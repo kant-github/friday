@@ -24,6 +24,7 @@ export default class ReadFileTool implements Tool {
                 "Last line to return, inclusive and 1-based. Negative values count backward from the final line.",
             ),
     });
+
     async run(raw_input: unknown) {
         const parsed = this.input_schema.safeParse(raw_input);
         if (!parsed.success) {
@@ -49,7 +50,7 @@ export default class ReadFileTool implements Tool {
         );
 
         if (start > stop) {
-            return `Error: empty range: start_line ${start} is after stop_line ${stop}. The file has ${total} lines.`;
+            return `Error: empty range: start_line ${start} is after stop_line ${stop}. The file has ${total_lines} lines.`;
         }
         const text = lines.slice(start - 1, stop).join("\n");
         if (text.length > ReadFileTool.MAX_CHARACTER) {

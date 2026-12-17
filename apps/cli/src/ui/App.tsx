@@ -1,9 +1,13 @@
 import { homedir } from "node:os";
 import { Box, Text, useWindowSize } from "ink";
+import type Agent from "../core/agent";
 import PromptBox from "./PromptBox";
+import Transcript from "./Transcript";
+import { useAgent } from "./useAgent";
 import { color } from "./theme";
 
 export interface AppProps {
+    agent: Agent;
     prompt?: string;
     model: string;
     version: string;
@@ -16,7 +20,8 @@ function shortCwd(max: number): string {
     return path.length > max ? "…" + path.slice(path.length - max + 1) : path;
 }
 
-export default function App({ prompt, model, version }: AppProps) {
+export default function App({ agent, prompt, model, version }: AppProps) {
+    const { cells, running, submit } = useAgent(agent);
     const { columns, rows } = useWindowSize();
     const showHeader = rows >= 10;
     const showStatus = rows >= 6;
@@ -39,11 +44,19 @@ export default function App({ prompt, model, version }: AppProps) {
                     </Text>
                 </Box>
             )}
-            <Box flexGrow={1} />
+            <Box
+                flexGrow={1}
+                flexDirection="column"
+                justifyContent="flex-end"
+                overflow="hidden"
+            >
+                <Transcript cells={cells} />
+            </Box>
             <Box paddingX={1}>
                 <PromptBox
                     width={Math.max(8, columns - 2)}
                     initialValue={prompt}
+                    onSubmit={submit}
                 />
             </Box>
             {showStatus && (
@@ -53,7 +66,13 @@ export default function App({ prompt, model, version }: AppProps) {
                         <Text color={color.muted}> · {cwd}</Text>
                     </Text>
                     <Text color={color.faint}>
-                        <Text color={color.muted}>ctrl+c</Text> to quit
+                        {running ? (
+                            "working…"
+                        ) : (
+                            <>
+                                <Text color={color.muted}>ctrl+c</Text> to quit
+                            </>
+                        )}
                     </Text>
                 </Box>
             )}

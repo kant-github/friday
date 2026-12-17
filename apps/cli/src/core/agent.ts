@@ -1,0 +1,126 @@
+import { streamText, type ModelMessage } from "ai";
+import ModelClient from "../model/model";
+import History from "../cfg/history/history";
+import type ToolRegistry from "../tools/registry.tool";
+import type { Event, EventMsg } from "./events";
+
+export default class Agent {
+    static readonly MAX_ROUNDS = 20;
+
+    private readonly client: ModelClient;
+    private readonly history: History;
+    private readonly tool_registry: ToolRegistry;
+
+    constructor(
+        client: ModelClient,
+        history: History,
+        tool_registry: ToolRegistry,
+    ) {
+        this.client = client;
+        this.history = history;
+        this.tool_registry = tool_registry;
+    }
+
+    public async *run_turn(user_text: string): AsyncGenerator<Event> {
+        const turn_id = crypto.randomUUID();
+        const event = (msg: EventMsg): Event => ({ msg, id: turn_id });
+        yield event({ type: "turn_started", turn_id });
+
+        this.history.add_user_message(user_text);
+
+        for (let i = 0; i < Agent.MAX_ROUNDS; i++) {
+            const result = streamText({
+                model: this.client.model,
+                messages: this.history.all,
+                tools: this.tool_registry.specs,
+                providerOptions: this.client.provider_options,
+                onError() {},
+            });
+            let message: string = "";
+            for await (const part of result.fullStream) {
+                if (part.type === "text-delta") {
+                    message += part.text;
+                    yield event({
+                        type: "agent_message_content_delta",
+                        turn_id,
+                        delta: part.text,
+                    });
+                } else if (part.type === "error") {
+                    const error =
+                        part.error instanceof Error
+                            ? part.error.message
+                            : String(part.error);
+                    yield event({
+                        type: "error",
+                        message: error,
+                    });
+                    yield event({
+                        type: "turn_complete",
+                        turn_id,
+                        last_agent_message: null,
+                    });
+                    return;
+                }
+            }
+            if (message) {
+                yield event({
+                    type: "agent_message",
+                    message,
+                });
+            }
+            this.history.add_many_messages(await result.responseMessages);
+            const tool_calls = await result.toolCalls;
+            if (tool_calls.length === 0) {
+                yield event({
+                    type: "turn_complete",
+                    turn_id,
+                    last_agent_message: message || null,
+                });
+                return;
+            }
+
+            for (const tool of tool_calls) {
+                yield event({
+                    type: "tool_call_begin",
+                    call_id: tool.toolCallId,
+                    tool_name: tool.toolName,
+                    input: tool.input,
+                });
+                const started_at = performance.now();
+                const output = await this.tool_registry.run(
+                    tool.toolName,
+                    tool.input,
+                );
+                yield event({
+                    type: "tool_call_end",
+                    call_id: tool.toolCallId,
+                    tool_name: tool.toolName,
+                    duration_ms: Math.round(performance.now() - started_at),
+                    output,
+                });
+
+                const tool_message: ModelMessage = {
+                    role: "tool",
+                    content: [
+                        {
+                            type: "tool-result",
+                            toolCallId: tool.toolCallId,
+                            toolName: tool.toolName,
+                            output: { type: "text", value: output },
+                        },
+                    ],
+                };
+                this.history.add_many_messages([tool_message]);
+            }
+        }
+        yield event({
+            type: "error",
+            message: `Stopped after ${Agent.MAX_ROUNDS} rounds.`,
+        });
+        yield event({
+            type: "turn_complete",
+            turn_id,
+            last_agent_message: null,
+        });
+    }
+}
