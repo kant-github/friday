@@ -136,6 +136,7 @@ export default class Agent {
         });
     }
 
+    // the terminal will call this and I do not have to worry about this
     public submit(op: Op): void {
         switch (op.type) {
             case "exec_approval":

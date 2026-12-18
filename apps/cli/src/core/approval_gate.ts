@@ -11,6 +11,7 @@ export default class ApprovalGate {
             this.pending.set(call_id, resolve);
         });
     }
+
     public resolve(call_id: string, decision: ReviewDecision): void {
         const answer = this.pending.get(call_id);
         if (!answer) {
