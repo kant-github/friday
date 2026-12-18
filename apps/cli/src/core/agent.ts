@@ -3,6 +3,8 @@ import ModelClient from "../model/model";
 import History from "../cfg/history/history";
 import type ToolRegistry from "../tools/registry.tool";
 import type { Event, EventMsg } from "./events";
+import ApprovalGate from "./approval_gate";
+import type { Op } from "./op";
 
 export default class Agent {
     static readonly MAX_ROUNDS = 20;
@@ -10,6 +12,7 @@ export default class Agent {
     private readonly client: ModelClient;
     private readonly history: History;
     private readonly tool_registry: ToolRegistry;
+    private readonly approval_gate: ApprovalGate = new ApprovalGate();
 
     constructor(
         client: ModelClient,
@@ -80,6 +83,15 @@ export default class Agent {
             }
 
             for (const tool of tool_calls) {
+                if (this.tool_registry.does_requires_approval(tool.toolName)) {
+                    yield event({
+                        type: "exec_approval_request",
+                        turn_id,
+                        call_id: tool.toolCallId,
+                        command: JSON.stringify(tool.input),
+                    });
+                    await this.approval_gate.wait(tool.toolCallId);
+                }
                 yield event({
                     type: "tool_call_begin",
                     call_id: tool.toolCallId,
@@ -122,5 +134,13 @@ export default class Agent {
             turn_id,
             last_agent_message: null,
         });
+    }
+
+    public submit(op: Op): void {
+        switch (op.type) {
+            case "exec_approval":
+                this.approval_gate.resolve(op.call_id, op.decision);
+                break;
+        }
     }
 }

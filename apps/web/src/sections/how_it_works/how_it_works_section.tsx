@@ -18,13 +18,12 @@ export function HowItWorksSection() {
         <SectionFrame id="how-it-works">
             <div className="pt-40 sm:pt-50">
                 <ContentGrid>
-                    <div className="col-span-full px-(--inset) sm:col-span-10 sm:col-start-2 lg:col-span-8 lg:col-start-3">
+                    <div className="col-span-full px-(--inset) sm:col-span-10 lg:col-span-8">
                         <Text
                             as="h2"
                             size="title"
                             tone="inherit"
                             wrap="balance"
-                            center
                             className="text-ink"
                         >
                             <RevealText text={title} />{" "}
@@ -38,7 +37,7 @@ export function HowItWorksSection() {
                     </div>
                     <Reveal
                         delay={actions_delay}
-                        className="col-span-full mt-8 flex flex-wrap justify-center gap-2 px-(--inset)"
+                        className="col-span-full mt-8 flex flex-wrap justify-start gap-2 px-(--inset)"
                     >
                         <Button variant="dark" href={site.github_url}>
                             Read the source
@@ -52,7 +51,7 @@ export function HowItWorksSection() {
             <ContentGrid className="pt-16 sm:pt-20">
                 <Reveal kind="settle" amount={0.15} className="col-span-full">
                     <div className="relative isolate overflow-hidden rounded-[1.25rem] pt-10 pl-5 sm:rounded-3xl sm:pt-16 sm:pl-12 lg:pt-20 lg:pl-20">
-                        <ShimmerBackdrop palette="blue" dim={0.08} />
+                        <ShimmerBackdrop palette="neutral" dim={0.08} />
                         <HarnessTerminal className="rounded-none rounded-tl-2xl shadow-[0_0_0_1px_rgb(255_255_255/35%),-24px_-24px_64px_-32px_rgb(0_0_0/35%)]" />
                     </div>
                 </Reveal>

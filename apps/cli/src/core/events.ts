@@ -20,7 +20,14 @@ export type EventMsg =
           type: "turn_complete";
           turn_id: string;
           last_agent_message: string | null;
-      };
+      }
+    | {
+          type: "exec_approval_request";
+          turn_id: string;
+          call_id: string;
+          command: string;
+      }
+    | { type: "turn_aborted"; turn_id: string };
 
 export interface Event {
     id: string;

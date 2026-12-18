@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-    title: "Friday — the AI harness for frontend work",
+    title: "Friday: AI for frontend",
     description:
         "Friday lives in your terminal. It reads your code, runs your commands, and builds UI in the stack you already use.",
 };

@@ -16,6 +16,8 @@ import {
 const fallback_classes: Record<ShimmerPalette, string> = {
     green: "bg-[radial-gradient(40%_70%_at_22%_45%,#1f4f3a,transparent_70%),radial-gradient(45%_60%_at_70%_40%,#e6ece9,transparent_70%),linear-gradient(115deg,#2a6b4a_0%,#6fa088_45%,#d9e1dd_70%,#b7cfc3_100%)]",
     blue: "bg-[radial-gradient(40%_70%_at_22%_45%,#1f4f7a,transparent_70%),radial-gradient(45%_60%_at_70%_40%,#e6e9ec,transparent_70%),radial-gradient(35%_50%_at_95%_20%,#3c6a92,transparent_70%),linear-gradient(115deg,#2a5b86_0%,#6f8ea8_45%,#d9dde1_70%,#b7c4cf_100%)]",
+    neutral:
+        "bg-[radial-gradient(40%_70%_at_22%_45%,#575758,transparent_70%),radial-gradient(45%_60%_at_70%_40%,#eeeeef,transparent_70%),radial-gradient(35%_50%_at_95%_20%,#878788,transparent_70%),linear-gradient(115deg,#6b6b6c_0%,#9a9a9b_45%,#dcdcdd_70%,#c2c2c3_100%)]",
 };
 
 type ShimmerBackdropProps = {

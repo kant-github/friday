@@ -1,0 +1,4 @@
+Hello, Rishi!
+
+Welcome to Friday, your terminal-based AI coding assistant.
+This file is part of the Friday CLI app.

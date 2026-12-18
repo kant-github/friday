@@ -1,6 +1,6 @@
 import { shimmer_frame } from "./shimmer_frame";
 
-export type ShimmerPalette = "green" | "blue";
+export type ShimmerPalette = "green" | "blue" | "neutral";
 
 type PaletteColors = {
     deep: string;
@@ -21,6 +21,12 @@ const palettes: Record<ShimmerPalette, PaletteColors> = {
         sky: "0.150, 0.360, 0.680",
         haze: "0.640, 0.725, 0.840",
         cloud: "0.930, 0.948, 0.972",
+    },
+    neutral: {
+        deep: "0.340, 0.340, 0.345",
+        sky: "0.530, 0.530, 0.535",
+        haze: "0.760, 0.760, 0.765",
+        cloud: "0.935, 0.935, 0.938",
     },
 };
 

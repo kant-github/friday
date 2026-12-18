@@ -42,4 +42,8 @@ export default class ToolRegistry {
             return `Tool ${tool_name} failed: ${message}`;
         }
     }
+    public does_requires_approval(tool_name: string): boolean {
+        const tool = this.tools.get(tool_name);
+        return tool?.requires_approval ?? false;
+    }
 }
