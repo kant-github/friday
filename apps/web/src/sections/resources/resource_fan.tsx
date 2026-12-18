@@ -15,6 +15,7 @@ type FanHover = {
     overlap: number;
 };
 
+const tuck = 14;
 const spread_transition = { duration: 0.3, ease: [0, 0, 0.2, 1] } as const;
 
 const fan_group: Variants = {
@@ -48,7 +49,7 @@ function offset_for(index: number, last_index: number, hover: FanHover | null) {
     if (!hover || hover.index === last_index) {
         return 0;
     }
-    const half = hover.overlap / 2;
+    const half = Math.max(0, hover.overlap - tuck) / 2;
     return index <= hover.index ? -half : half;
 }
 

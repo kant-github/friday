@@ -75,7 +75,10 @@ export function MediaArt({
     };
     return (
         <div
-            className={cn("relative isolate overflow-hidden", className)}
+            className={cn(
+                "relative isolate overflow-hidden [mask-image:radial-gradient(white,black)] [transform:translateZ(0)]",
+                className,
+            )}
             style={{ backgroundColor: base }}
         >
             <div
