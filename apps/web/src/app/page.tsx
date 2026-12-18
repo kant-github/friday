@@ -12,6 +12,7 @@ import { PitchSection } from "@/sections/pitch/pitch_section";
 import { ResourcesSection } from "@/sections/resources/resources_section";
 import { TimelineSection } from "@/sections/timeline/timeline_section";
 import { UseCasesSection } from "@/sections/use_cases/use_cases_section";
+import { VoyageSection } from "@/sections/voyage/voyage_section";
 
 export default function HomePage() {
     return (
@@ -29,6 +30,7 @@ export default function HomePage() {
                         <ResourcesSection />
                     </PitchSection>
                     <FaqSection />
+                    <VoyageSection />
                 </ContentSheet>
             </main>
             <FooterReveal>
