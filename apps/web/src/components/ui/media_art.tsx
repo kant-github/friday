@@ -10,11 +10,11 @@ export type ArtPalette =
     | "mist"
     | "night"
     | "moss"
-    | "saffron"
-    | "cobalt"
-    | "tangerine"
-    | "lagoon"
-    | "meadow";
+    | "pine"
+    | "mint"
+    | "fern"
+    | "spruce"
+    | "emerald";
 
 const palettes: Record<ArtPalette, [string, string, string, string]> = {
     sky: ["#9fb6cc", "#e9eef2", "#2f5e8a", "#c6d4df"],
@@ -25,11 +25,11 @@ const palettes: Record<ArtPalette, [string, string, string, string]> = {
     mist: ["#c3c9cf", "#f5f6f7", "#8f99a3", "#dde1e5"],
     night: ["#1d2733", "#4a5d73", "#0b0f14", "#2c3a4a"],
     moss: ["#8fa386", "#e4ead9", "#4b5d45", "#b8c7a7"],
-    saffron: ["#d9a248", "#efd9a3", "#5a85b8", "#dcbb76"],
-    cobalt: ["#4a7fd6", "#a9c8ec", "#26468f", "#6b93d4"],
-    tangerine: ["#de8048", "#efc28e", "#a85a32", "#e19a63"],
-    lagoon: ["#4aa9b5", "#bfe3e1", "#2f6f92", "#6db6c6"],
-    meadow: ["#74a67f", "#dbe8bd", "#4a7f7a", "#9cc0a0"],
+    pine: ["#173d2d", "#2a6b4a", "#3d7a5c", "#1f4f3a"],
+    mint: ["#a3c7b3", "#e3ece7", "#8fb9a3", "#c5d9cf"],
+    fern: ["#2a6b4a", "#5a9478", "#7fae96", "#3f8262"],
+    spruce: ["#081a13", "#173d2d", "#1f4f3a", "#0f2a1f"],
+    emerald: ["#14503a", "#2f9b6e", "#6fc199", "#1f7a55"],
 };
 
 type MediaArtProps = {

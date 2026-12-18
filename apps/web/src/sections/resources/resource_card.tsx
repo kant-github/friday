@@ -9,6 +9,7 @@ export type Resource = {
     href: string;
     palette: ArtPalette;
     seed: number;
+    dark_text?: boolean;
 };
 
 type ResourceCardProps = {
@@ -20,6 +21,7 @@ const hole_class =
     "absolute left-[4.2cqw] size-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1c1917]";
 
 export function ResourceCard({ item, featured = false }: ResourceCardProps) {
+    const text_class = item.dark_text ? "text-[#173d2d]" : "text-white/90";
     return (
         <>
             <div
@@ -40,10 +42,20 @@ export function ResourceCard({ item, featured = false }: ResourceCardProps) {
                         <span className="absolute inset-y-0 left-[8.4cqw] w-px bg-white/22 shadow-[1px_0_0_rgb(0_0_0/5%)]" />
                         <span className={cn(hole_class, "top-[26%]")} />
                         <span className={cn(hole_class, "top-[74%]")} />
-                        <span className="absolute top-[4.6cqh] right-[6cqw] left-[16.8cqw] font-display text-[5.8cqh] leading-[1.08] font-normal tracking-[-0.01em] text-white/88">
+                        <span
+                            className={cn(
+                                "absolute top-[4.6cqh] right-[6cqw] left-[16.8cqw] font-display text-[5.8cqh] leading-[1.08] font-normal tracking-[-0.01em]",
+                                text_class,
+                            )}
+                        >
                             {item.title}
                         </span>
-                        <span className="absolute bottom-[5.4cqh] left-[16.8cqw] max-w-[52cqw] font-sans text-[2.3cqh] leading-[1.25] text-white/92">
+                        <span
+                            className={cn(
+                                "absolute bottom-[5.4cqh] left-[16.8cqw] max-w-[52cqw] font-sans text-[2.3cqh] leading-[1.25]",
+                                text_class,
+                            )}
+                        >
                             {item.footer}
                         </span>
                     </div>

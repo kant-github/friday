@@ -1,10 +1,9 @@
 "use client";
 
-import { useRef, useState } from "react";
-import { motion, type Variants } from "motion/react";
+import { useLayoutEffect, useRef, useState } from "react";
+import { motion, useInView } from "motion/react";
 import { ResourceCard, type Resource } from "./resource_card";
 import { SectionFrame, ContentGrid } from "@/components/ui/section_frame";
-import { motion_presets } from "@/lib/motion_presets";
 
 type ResourceFanProps = {
     items: Resource[];
@@ -16,26 +15,12 @@ type FanHover = {
 };
 
 const tuck = 14;
+const peek = 10;
+const shrink = 0.035;
+const stagger = 0.05;
 const spread_transition = { duration: 0.3, ease: [0, 0, 0.2, 1] } as const;
-
-const fan_group: Variants = {
-    hidden: {},
-    shown: { transition: { staggerChildren: 0.07, staggerDirection: -1 } },
-};
-
-const fan_item: Variants = {
-    hidden: (distance: number) => ({
-        opacity: 0,
-        x: distance,
-        filter: "blur(6px)",
-    }),
-    shown: {
-        opacity: 1,
-        x: 0,
-        filter: "blur(0px)",
-        transition: { ...motion_presets.reveal, duration: 1.1 },
-    },
-};
+const open_spring = { type: "spring", stiffness: 260, damping: 26 } as const;
+const instant = { duration: 0 } as const;
 
 function read_overlap(list: HTMLUListElement | null) {
     const second = list?.children[1];
@@ -43,6 +28,16 @@ function read_overlap(list: HTMLUListElement | null) {
         return 0;
     }
     return Math.abs(parseFloat(getComputedStyle(second).marginLeft)) || 0;
+}
+
+function read_pile_offsets(list: HTMLUListElement) {
+    const cards = Array.from(list.children) as HTMLElement[];
+    const last_index = cards.length - 1;
+    const pile_left = cards[last_index]?.offsetLeft ?? 0;
+    return cards.map(
+        (card, index) =>
+            pile_left - card.offsetLeft - (last_index - index) * peek,
+    );
 }
 
 function offset_for(index: number, last_index: number, hover: FanHover | null) {
@@ -56,7 +51,22 @@ function offset_for(index: number, last_index: number, hover: FanHover | null) {
 export function ResourceFan({ items }: ResourceFanProps) {
     const list_ref = useRef<HTMLUListElement>(null);
     const [hover, set_hover] = useState<FanHover | null>(null);
+    const [pile_offsets, set_pile_offsets] = useState<number[]>([]);
+    const opened = useInView(list_ref, { once: true, amount: 0.35 });
     const last_index = items.length - 1;
+
+    useLayoutEffect(() => {
+        const list = list_ref.current;
+        if (!list) {
+            return;
+        }
+        const measure = () => set_pile_offsets(read_pile_offsets(list));
+        measure();
+        const observer = new ResizeObserver(measure);
+        observer.observe(list);
+        return () => observer.disconnect();
+    }, []);
+
     return (
         <SectionFrame
             container_class_name="pt-6 sm:pt-10"
@@ -64,12 +74,8 @@ export function ResourceFan({ items }: ResourceFanProps) {
         >
             <ContentGrid>
                 <div className="relative col-span-full lg:col-span-8 lg:col-start-3">
-                    <motion.ul
+                    <ul
                         ref={list_ref}
-                        variants={fan_group}
-                        initial="hidden"
-                        whileInView="shown"
-                        viewport={{ once: true, amount: 0.35 }}
                         className="relative flex items-center justify-center [--total_w:54.665497rem] [--overlap:calc((var(--total_w)-100%)/4)] sm:[--total_w:67.444444rem]"
                         onPointerLeave={() => set_hover(null)}
                     >
@@ -96,8 +102,24 @@ export function ResourceFan({ items }: ResourceFanProps) {
                                 onBlur={() => set_hover(null)}
                             >
                                 <motion.div
-                                    custom={(last_index - index) * 56}
-                                    variants={fan_item}
+                                    className="origin-left"
+                                    initial={false}
+                                    animate={{
+                                        x: opened
+                                            ? 0
+                                            : (pile_offsets[index] ?? 0),
+                                        scale: opened
+                                            ? 1
+                                            : 1 - (last_index - index) * shrink,
+                                    }}
+                                    transition={
+                                        opened
+                                            ? {
+                                                  ...open_spring,
+                                                  delay: index * stagger,
+                                              }
+                                            : instant
+                                    }
                                 >
                                     <ResourceCard
                                         item={item}
@@ -106,7 +128,7 @@ export function ResourceFan({ items }: ResourceFanProps) {
                                 </motion.div>
                             </motion.li>
                         ))}
-                    </motion.ul>
+                    </ul>
                 </div>
             </ContentGrid>
         </SectionFrame>

@@ -10,7 +10,8 @@ const resources: Resource[] = [
         title: "Part One: What a coding agent really is",
         footer: "The loop at the heart of every agent",
         href: site.github_url,
-        palette: "saffron",
+        palette: "mint",
+        dark_text: true,
         seed: 2,
     },
     {
@@ -18,7 +19,7 @@ const resources: Resource[] = [
         title: "Part Two: Talking to a model from TypeScript",
         footer: "The model client and chat history",
         href: site.github_url,
-        palette: "cobalt",
+        palette: "fern",
         seed: 4,
     },
     {
@@ -26,7 +27,7 @@ const resources: Resource[] = [
         title: "Part Three: Giving the model its first tool",
         footer: notes_label,
         href: site.github_url,
-        palette: "tangerine",
+        palette: "emerald",
         seed: 6,
     },
     {
@@ -34,7 +35,7 @@ const resources: Resource[] = [
         title: "Part Four: Letting the agent run commands",
         footer: notes_label,
         href: site.github_url,
-        palette: "lagoon",
+        palette: "pine",
         seed: 8,
     },
     {
@@ -42,7 +43,7 @@ const resources: Resource[] = [
         title: "Next: a harness that sees your designs",
         footer: notes_label,
         href: site.github_url,
-        palette: "meadow",
+        palette: "spruce",
         seed: 10,
     },
 ];
