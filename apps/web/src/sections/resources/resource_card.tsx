@@ -26,7 +26,7 @@ export function ResourceCard({ item, featured = false }: ResourceCardProps) {
         <>
             <div
                 className={cn(
-                    "pointer-events-none relative aspect-[1214/1710] shadow-[0_1px_1px_rgb(0_0_0/4%),0_2px_4px_rgb(0_0_0/4%)]",
+                    "pointer-events-none relative aspect-[1214/1710] shadow-[3px_4px_8px_-3px_rgb(0_0_0/0.1),8px_14px_24px_-12px_rgb(0_0_0/0.13)]",
                     featured
                         ? "h-[17rem] rounded-[0.625rem] sm:h-[21rem]"
                         : "h-60 rounded-l-[0.625rem] sm:h-[18.5rem]",

@@ -20,7 +20,7 @@ type TextCardProps = {
 
 export function TextCard({ feature, coming_label }: TextCardProps) {
     return (
-        <li className="flex min-w-0 flex-col justify-between gap-12 rounded-[0.75rem] bg-stone p-6 ring-[0.5px] ring-black/[0.125] sm:rounded-card sm:p-8">
+        <li className="flex min-w-0 flex-col justify-between gap-12 rounded-[0.75rem] bg-stone p-6 shadow-[3px_4px_8px_-3px_rgb(0_0_0/0.1),8px_14px_24px_-12px_rgb(0_0_0/0.13)] ring-[0.5px] ring-black/[0.125] sm:rounded-card sm:p-8">
             <div className="flex flex-col gap-5">
                 <div className="flex h-5 items-center gap-2.5">
                     <span className="font-mono type-micro text-muted [font-variant-ligatures:none]">

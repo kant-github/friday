@@ -34,7 +34,7 @@ export function UseCaseCard({
     visual,
 }: UseCaseCardProps) {
     return (
-        <li className="flex min-w-0 flex-col overflow-hidden rounded-[0.75rem] bg-stone pb-[calc(var(--inset)+0.5rem)] ring-[0.5px] ring-black/[0.125] sm:rounded-card">
+        <li className="flex min-w-0 flex-col overflow-hidden rounded-[0.75rem] bg-stone pb-[calc(var(--inset)+0.5rem)] shadow-[3px_4px_8px_-3px_rgb(0_0_0/0.1),8px_14px_24px_-12px_rgb(0_0_0/0.13)] ring-[0.5px] ring-black/[0.125] sm:rounded-card">
             <div className="@container relative isolate grid aspect-[3/2] w-full grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden p-(--inset)">
                 {background}
                 {visual}
