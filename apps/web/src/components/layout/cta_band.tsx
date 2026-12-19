@@ -1,3 +1,4 @@
+import { TbBrandGithub } from "react-icons/tb";
 import { RevealPart } from "@/components/motion/reveal_part";
 import { Button } from "@/components/ui/button";
 import { InstallCommand } from "@/components/ui/install_command";
@@ -8,6 +9,7 @@ import { site } from "@/lib/site";
 
 const title = `Install ${site.name} in one command`;
 const faded = "and start your first session";
+const github_label = "View on GitHub";
 const after_title = title_span(title, faded) + section_timing.beat;
 
 export function CtaBand() {
@@ -21,9 +23,9 @@ export function CtaBand() {
                 title={title}
                 faded={faded}
                 trigger="inherit"
-                className="px-(--inset) text-center lg:text-left"
+                className="px-(--inset)"
             />
-            <div className="mx-auto flex max-w-full flex-none flex-wrap justify-center gap-x-2 gap-y-3 px-(--inset) lg:mx-0 lg:justify-start">
+            <div className="flex max-w-full items-center gap-2 px-(--inset)">
                 <InstallCommand
                     tone="dark"
                     intro_delay={after_title}
@@ -31,11 +33,27 @@ export function CtaBand() {
                 />
                 <RevealPart
                     delay={after_title + section_timing.beat}
-                    className="flex"
+                    className="flex shrink-0"
                 >
-                    <Button variant="light" href={site.github_url}>
-                        View on GitHub
-                    </Button>
+                    <span className="hidden sm:flex">
+                        <Button variant="light" href={site.github_url}>
+                            {github_label}
+                        </Button>
+                    </span>
+                    <span className="flex sm:hidden">
+                        <Button
+                            variant="light"
+                            icon_only
+                            href={site.github_url}
+                            label={github_label}
+                        >
+                            <TbBrandGithub
+                                size={20}
+                                strokeWidth={1.5}
+                                aria-hidden
+                            />
+                        </Button>
+                    </span>
                 </RevealPart>
             </div>
         </SectionFrame>
