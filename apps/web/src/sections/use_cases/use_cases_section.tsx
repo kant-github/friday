@@ -1,9 +1,7 @@
 "use client";
 
 import { SectionFrame } from "@/components/ui/section_frame";
-import { Text } from "@/components/ui/text";
-import { Reveal } from "@/components/motion/reveal";
-import { RevealText } from "@/components/motion/reveal_text";
+import { SectionTitle } from "@/components/ui/section_heading";
 import {
     copied_label,
     copy_label,
@@ -104,37 +102,36 @@ export function UseCasesSection() {
             id="features"
             container_class_name="flow-root pt-40 sm:pt-50"
         >
-            <div className="-mx-px mb-6 grid grid-cols-12 gap-x-(--gutter) px-(--gutter) sm:mb-10">
-                <Text
-                    as="h2"
-                    size="title"
-                    className="col-span-full px-(--inset) sm:col-span-10 lg:col-span-8"
-                >
-                    <RevealText text={`What ${site.name} does for you`} />
-                </Text>
+            <div className="-mx-px grid grid-cols-12 gap-x-(--gutter) px-(--gutter)">
+                <div className="col-span-full px-(--inset) sm:col-span-10 lg:col-span-8">
+                    <SectionTitle
+                        title={`What ${site.name} does for you`}
+                        faded="from one install line to real design"
+                    />
+                </div>
             </div>
-            <Reveal distance={24} amount={0.15} blur={false}>
-                <ul className="-mx-px grid grid-cols-1 gap-(--gutter) px-(--gutter) sm:grid-cols-2 lg:grid-cols-3">
-                    {entries.map((entry) =>
-                        entry.kind === "text" ? (
-                            <TextCard
-                                key={entry.feature.id}
-                                feature={entry.feature}
-                                coming_label={coming_label}
-                            />
-                        ) : (
-                            <UseCaseCard
-                                key={entry.use_case.id}
-                                use_case={entry.use_case}
-                                learn_more_label={learn_more_label}
-                                coming_label={coming_label}
-                                background={card_background(entry.use_case)}
-                                visual={card_visual(entry.use_case)}
-                            />
-                        ),
-                    )}
-                </ul>
-            </Reveal>
+            <ul className="-mx-px mt-12 grid grid-cols-1 gap-(--gutter) px-(--gutter) sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">
+                {entries.map((entry, index) =>
+                    entry.kind === "text" ? (
+                        <TextCard
+                            key={entry.feature.id}
+                            feature={entry.feature}
+                            coming_label={coming_label}
+                            index={index}
+                        />
+                    ) : (
+                        <UseCaseCard
+                            key={entry.use_case.id}
+                            use_case={entry.use_case}
+                            learn_more_label={learn_more_label}
+                            coming_label={coming_label}
+                            background={card_background(entry.use_case)}
+                            visual={card_visual(entry.use_case)}
+                            index={index}
+                        />
+                    ),
+                )}
+            </ul>
         </SectionFrame>
     );
 }

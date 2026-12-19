@@ -39,11 +39,11 @@ const icons: Record<CapabilityIconKind, IconType> = {
 };
 
 const icon_variants: Variants = {
-    hidden: { opacity: 0, scale: 0.8 },
+    hidden: { opacity: 0, scale: 0.6 },
     shown: {
         opacity: 1,
         scale: 1,
-        transition: { ...motion_presets.reveal, delay: 0.15 },
+        transition: motion_presets.reveal,
     },
 };
 

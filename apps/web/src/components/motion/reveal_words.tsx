@@ -41,7 +41,7 @@ export function RevealWords({
         <motion.span
             className={cn("inline", className)}
             variants={variants}
-            {...play_props(trigger, 0.5)}
+            {...play_props(trigger)}
         >
             {words.map((word, index) => (
                 <Fragment key={index}>

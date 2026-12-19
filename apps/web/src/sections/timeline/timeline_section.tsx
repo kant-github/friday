@@ -2,9 +2,8 @@
 
 import { useRef, useState } from "react";
 import { useMotionValueEvent, useScroll } from "motion/react";
-import { RevealText } from "@/components/motion/reveal_text";
 import { ContentGrid, SectionFrame } from "@/components/ui/section_frame";
-import { Text } from "@/components/ui/text";
+import { SectionTitle } from "@/components/ui/section_heading";
 import { TimelineStep, type TimelineStepData } from "./timeline_step";
 
 const steps: TimelineStepData[] = [
@@ -45,11 +44,12 @@ export function TimelineSection() {
     return (
         <SectionFrame id="timeline">
             <div className="pt-40 sm:pt-50">
-                <ContentGrid className="items-start gap-y-16">
+                <ContentGrid className="items-start gap-y-12 sm:gap-y-16">
                     <div className="col-span-full px-(--inset) lg:sticky lg:top-32 lg:col-span-5">
-                        <Text as="h2" size="display">
-                            <RevealText text="Timeline" />
-                        </Text>
+                        <SectionTitle
+                            title="Timeline"
+                            faded="small steps, each one shipped and tested"
+                        />
                     </div>
                     <ol
                         ref={list_ref}

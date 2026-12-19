@@ -1,55 +1,45 @@
+import { RevealGroup, RevealItem } from "@/components/motion/reveal_group";
 import { Reveal } from "@/components/motion/reveal";
-import { RevealText } from "@/components/motion/reveal_text";
 import { Button } from "@/components/ui/button";
 import { ContentGrid, SectionFrame } from "@/components/ui/section_frame";
-import { Text } from "@/components/ui/text";
+import { SectionTitle } from "@/components/ui/section_heading";
+import { section_timing, title_span } from "@/lib/section_motion";
 import { site } from "@/lib/site";
-import { word_delay } from "@/lib/motion_variants";
 import { ShimmerBackdrop } from "@/components/shader/shimmer_backdrop";
 import { HarnessTerminal } from "./terminal/harness_terminal";
 
 const title = `How ${site.name} works`;
-const subtitle = "one loop: think, use a tool, read the result";
+const faded = "one loop: think, use a tool, read the result";
+const after_title = title_span(title, faded) + section_timing.beat;
 
 export function HowItWorksSection() {
-    const actions_delay = word_delay(title) + word_delay(subtitle) + 0.1;
-
     return (
         <SectionFrame id="how-it-works">
             <div className="pt-40 sm:pt-50">
                 <ContentGrid>
                     <div className="col-span-full px-(--inset) sm:col-span-10 lg:col-span-8">
-                        <Text
-                            as="h2"
-                            size="title"
-                            tone="inherit"
-                            wrap="balance"
-                            className="text-ink"
-                        >
-                            <RevealText text={title} />{" "}
-                            <span className="block text-[#a59f97]">
-                                <RevealText
-                                    text={subtitle}
-                                    delay={word_delay(title)}
-                                />
-                            </span>
-                        </Text>
+                        <SectionTitle title={title} faded={faded} />
                     </div>
-                    <Reveal
-                        delay={actions_delay}
+                    <RevealGroup
+                        delay={after_title}
+                        stagger={section_timing.card_stagger}
                         className="col-span-full mt-8 flex flex-wrap justify-start gap-2 px-(--inset)"
                     >
-                        <Button variant="dark" href={site.github_url}>
-                            Read the source
-                        </Button>
-                        <Button variant="light" href="#timeline">
-                            See the timeline
-                        </Button>
-                    </Reveal>
+                        <RevealItem distance={12} blur={false} className="flex">
+                            <Button variant="dark" href={site.github_url}>
+                                Read the source
+                            </Button>
+                        </RevealItem>
+                        <RevealItem distance={12} blur={false} className="flex">
+                            <Button variant="light" href="#timeline">
+                                See the timeline
+                            </Button>
+                        </RevealItem>
+                    </RevealGroup>
                 </ContentGrid>
             </div>
-            <ContentGrid className="pt-16 sm:pt-20">
-                <Reveal kind="settle" amount={0.15} className="col-span-full">
+            <ContentGrid className="pt-12 sm:pt-16">
+                <Reveal distance={24} blur={false} className="col-span-full">
                     <div className="relative isolate overflow-hidden rounded-[1.25rem] pt-10 pl-5 sm:rounded-3xl sm:pt-16 sm:pl-12 lg:pt-20 lg:pl-20">
                         <ShimmerBackdrop palette="neutral" dim={0.08} />
                         <HarnessTerminal className="rounded-none rounded-tl-2xl shadow-[0_0_0_1px_rgb(255_255_255/35%),-24px_-24px_64px_-32px_rgb(0_0_0/35%)]" />

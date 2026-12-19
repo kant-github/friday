@@ -19,6 +19,7 @@
     --color-paper: #fdfcfc;
     --color-ink: #000;
     --color-muted: #777169;
+    --color-faded: #a59f97;
     --color-stone: #f5f3f1;
     --color-night: #0c0a09;
     --color-divider: rgb(0 0 0 / 10%);
@@ -138,6 +139,7 @@
 @utility dark-surface {
     --color-ink: #f4f2ef;
     --color-muted: rgb(244 242 239 / 62%);
+    --color-faded: rgb(244 242 239 / 42%);
     --color-divider: rgb(255 255 255 / 10%);
     --line: rgb(255 255 255 / 9%);
     --border: rgb(255 255 255 / 10%);

@@ -4,11 +4,11 @@ import { useState } from "react";
 import { FaqItem, type FaqEntry } from "./faq_item";
 import { Accordion } from "@/components/ui/accordion";
 import { SectionFrame, ContentGrid } from "@/components/ui/section_frame";
-import { Text } from "@/components/ui/text";
+import { SectionTitle } from "@/components/ui/section_heading";
 import { install_command, install_note } from "@/components/ui/install_command";
 import { site } from "@/lib/site";
 import { RevealGroup } from "@/components/motion/reveal_group";
-import { RevealText } from "@/components/motion/reveal_text";
+import { section_timing } from "@/lib/section_motion";
 
 const faq_entries: FaqEntry[] = [
     {
@@ -56,26 +56,25 @@ export function FaqSection() {
             container_class_name="pt-40 pb-30 sm:pt-50 sm:pb-40"
         >
             <ContentGrid>
-                <Text
-                    as="h2"
-                    size="title"
-                    wrap="balance"
-                    className="col-span-full mb-12 px-(--inset) lg:col-span-4 lg:mb-0"
-                >
-                    <RevealText text="Frequently asked questions" />
-                </Text>
-                <div className="col-span-full px-(--inset) lg:col-span-8">
+                <div className="col-span-full mb-12 px-(--inset) sm:mb-16 lg:col-span-5 lg:mb-0">
+                    <SectionTitle
+                        title="Frequently asked questions"
+                        faded="short answers before you install"
+                    />
+                </div>
+                <div className="col-span-full px-(--inset) lg:col-span-7">
                     <Accordion
                         type="multiple"
                         value={open_ids}
                         onValueChange={set_open_ids}
                         className="flow-root"
                     >
-                        <RevealGroup stagger={0.05} amount={0.1}>
-                            {faq_entries.map((entry) => (
+                        <RevealGroup stagger={section_timing.item_stagger}>
+                            {faq_entries.map((entry, index) => (
                                 <FaqItem
                                     key={entry.id}
                                     entry={entry}
+                                    is_first={index === 0}
                                     is_open={open_ids.includes(entry.id)}
                                 />
                             ))}

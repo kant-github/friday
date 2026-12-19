@@ -1,75 +1,46 @@
-import type { ReactNode } from "react";
-import { Reveal } from "@/components/motion/reveal";
-import { RevealText } from "@/components/motion/reveal_text";
-import { word_delay } from "@/lib/motion_variants";
-import { cn } from "@/lib/utils";
-import { ContentGrid, SectionFrame } from "./section_frame";
+"use client";
+
+import { useMemo } from "react";
+import { motion } from "motion/react";
+import { play_props, type RevealTrigger } from "@/components/motion/play_props";
+import { MaskedWords } from "@/components/motion/reveal_text";
+import { stagger_variants } from "@/lib/motion_variants";
+import { section_timing } from "@/lib/section_motion";
 import { Text } from "./text";
 
-type SectionHeadingProps = {
+type SectionTitleProps = {
     title: string;
-    subtitle?: string;
-    actions?: ReactNode;
+    faded: string;
     as?: "h1" | "h2" | "h3";
+    trigger?: RevealTrigger;
+    delay?: number;
     className?: string;
 };
 
-const column_class =
-    "col-span-full px-(--inset) sm:col-span-10 sm:col-start-2 lg:col-span-8 lg:col-start-3";
-
-export function SectionHeading({
+export function SectionTitle({
     title,
-    subtitle,
-    actions,
+    faded,
     as = "h2",
+    trigger = "view",
+    delay = 0,
     className,
-}: SectionHeadingProps) {
-    const subtitle_delay = word_delay(title);
-    const actions_delay =
-        subtitle_delay + (subtitle ? word_delay(subtitle) : 0);
-    return (
-        <ContentGrid className={className}>
-            <div className={column_class}>
-                <Text as={as} size="title" wrap="balance" center>
-                    <RevealText text={title} />
-                    {subtitle && (
-                        <>
-                            {" "}
-                            <span className="block text-[#a59f97]">
-                                <RevealText
-                                    text={subtitle}
-                                    delay={subtitle_delay}
-                                />
-                            </span>
-                        </>
-                    )}
-                </Text>
-            </div>
-            {actions && (
-                <Reveal
-                    delay={actions_delay + 0.1}
-                    className={cn(
-                        column_class,
-                        "mt-8 flex flex-wrap justify-center gap-2",
-                    )}
-                >
-                    {actions}
-                </Reveal>
-            )}
-        </ContentGrid>
+}: SectionTitleProps) {
+    const variants = useMemo(
+        () => stagger_variants(section_timing.title_stagger, delay),
+        [delay],
     );
-}
-
-type HeadingBandProps = SectionHeadingProps & {
-    id?: string;
-};
-
-export function HeadingBand({ id, ...heading_props }: HeadingBandProps) {
     return (
-        <SectionFrame id={id}>
-            <div className="pt-40 sm:pt-50">
-                <SectionHeading {...heading_props} />
-            </div>
-        </SectionFrame>
+        <Text as={as} size="title" wrap="balance" className={className}>
+            <motion.span
+                className="block"
+                variants={variants}
+                {...play_props(trigger)}
+            >
+                <MaskedWords text={title} />{" "}
+                <span className="block text-faded">
+                    <MaskedWords text={faded} />
+                </span>
+            </motion.span>
+        </Text>
     );
 }

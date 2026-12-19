@@ -116,7 +116,7 @@ export function PitchSection({ children }: PitchSectionProps) {
                                         progress={progress}
                                         total={title_length + subtitle_length}
                                     />{" "}
-                                    <span className="block text-[#a59f97]">
+                                    <span className="block text-faded">
                                         <ScrollFillText
                                             text={pitch.subtitle}
                                             progress={progress}

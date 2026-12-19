@@ -1,6 +1,12 @@
-import type { ReactNode } from "react";
+"use client";
+
+import { useMemo, type ReactNode } from "react";
+import { motion } from "motion/react";
+import { RevealPart } from "@/components/motion/reveal_part";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
+import { card_variants } from "@/lib/motion_variants";
+import { section_viewport } from "@/lib/section_motion";
 import type { CodeToken } from "./code_visual";
 import type { ShimmerThemeName } from "./shimmer/shimmer_themes";
 import { ToolTag, type ToolTagData } from "./tool_tag";
@@ -24,6 +30,7 @@ type UseCaseCardProps = {
     coming_label: string;
     background?: ReactNode;
     visual?: ReactNode;
+    index?: number;
 };
 
 export function UseCaseCard({
@@ -32,22 +39,34 @@ export function UseCaseCard({
     coming_label,
     background,
     visual,
+    index = 0,
 }: UseCaseCardProps) {
+    const variants = useMemo(() => card_variants(index), [index]);
     return (
-        <li className="flex min-w-0 flex-col overflow-hidden rounded-[0.75rem] bg-stone pb-[calc(var(--inset)+0.5rem)] shadow-[3px_4px_8px_-3px_rgb(0_0_0/0.1),8px_14px_24px_-12px_rgb(0_0_0/0.13)] ring-[0.5px] ring-black/[0.125] sm:rounded-card">
+        <motion.li
+            variants={variants}
+            initial="hidden"
+            whileInView="shown"
+            viewport={section_viewport}
+            className="flex min-w-0 flex-col overflow-hidden rounded-[0.75rem] bg-stone pb-[calc(var(--inset)+0.5rem)] shadow-[3px_4px_8px_-3px_rgb(0_0_0/0.1),8px_14px_24px_-12px_rgb(0_0_0/0.13)] ring-[0.5px] ring-black/[0.125] sm:rounded-card"
+        >
             <div className="@container relative isolate grid aspect-[3/2] w-full grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden p-(--inset)">
                 {background}
                 {visual}
             </div>
             <div className="flex flex-col gap-4 px-(--inset) pt-(--inset)">
-                <Text as="h3" size="body" strong>
-                    {use_case.title}
-                </Text>
-                <Text size="small" tone="muted" wrap="pretty">
-                    {use_case.body}
-                </Text>
+                <RevealPart>
+                    <Text as="h3" size="body" strong>
+                        {use_case.title}
+                    </Text>
+                </RevealPart>
+                <RevealPart>
+                    <Text size="small" tone="muted" wrap="pretty">
+                        {use_case.body}
+                    </Text>
+                </RevealPart>
             </div>
-            <div className="mt-auto px-(--inset) pt-6">
+            <RevealPart className="mt-auto px-(--inset) pt-6">
                 <div>
                     <div className="grid grid-cols-[minmax(0,1fr)_auto] items-start gap-x-4 gap-y-2.5">
                         <ToolTag
@@ -72,7 +91,7 @@ export function UseCaseCard({
                         </Button>
                     </div>
                 </div>
-            </div>
-        </li>
+            </RevealPart>
+        </motion.li>
     );
 }

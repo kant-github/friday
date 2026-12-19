@@ -4,6 +4,7 @@ import { useLayoutEffect, useRef, useState } from "react";
 import { motion, useInView } from "motion/react";
 import { ResourceCard, type Resource } from "./resource_card";
 import { SectionFrame, ContentGrid } from "@/components/ui/section_frame";
+import { section_timing, section_viewport } from "@/lib/section_motion";
 
 type ResourceFanProps = {
     items: Resource[];
@@ -17,9 +18,9 @@ type FanHover = {
 const tuck = 14;
 const peek = 10;
 const shrink = 0.035;
-const stagger = 0.05;
+const stagger = section_timing.item_stagger;
 const spread_transition = { duration: 0.3, ease: [0, 0, 0.2, 1] } as const;
-const open_spring = { type: "spring", stiffness: 260, damping: 26 } as const;
+const open_spring = { type: "spring", duration: 0.9, bounce: 0 } as const;
 const instant = { duration: 0 } as const;
 
 function read_overlap(list: HTMLUListElement | null) {
@@ -52,7 +53,7 @@ export function ResourceFan({ items }: ResourceFanProps) {
     const list_ref = useRef<HTMLUListElement>(null);
     const [hover, set_hover] = useState<FanHover | null>(null);
     const [pile_offsets, set_pile_offsets] = useState<number[]>([]);
-    const opened = useInView(list_ref, { once: true, amount: 0.35 });
+    const opened = useInView(list_ref, { ...section_viewport, amount: 0.35 });
     const last_index = items.length - 1;
 
     useLayoutEffect(() => {

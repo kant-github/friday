@@ -2,6 +2,7 @@ import {
     AvailabilityChip,
     type Availability,
 } from "@/components/ui/availability_chip";
+import { RevealPart } from "@/components/motion/reveal_part";
 import { CapabilityIcon, type CapabilityIconKind } from "./capability_icon";
 
 export type Capability = {
@@ -25,14 +26,19 @@ export function CapabilityItem({
             <span className="relative flex size-7 shrink-0 items-center justify-center transition-transform duration-200 ease-standard group-hover:translate-x-0.5">
                 <CapabilityIcon kind={capability.icon} />
             </span>
-            <span className="my-auto type-small text-trim text-black">
+            <RevealPart
+                as="span"
+                kind="slide"
+                className="my-auto type-small text-trim text-black"
+            >
                 {capability.label}
-            </span>
-            <AvailabilityChip
-                availability={capability.availability}
-                label={coming_label}
-                className="ml-auto"
-            />
+            </RevealPart>
+            <RevealPart as="span" kind="fade" className="ml-auto flex">
+                <AvailabilityChip
+                    availability={capability.availability}
+                    label={coming_label}
+                />
+            </RevealPart>
         </span>
     );
 }

@@ -15,6 +15,7 @@ export const copied_label = "Copied";
 type InstallCommandProps = {
     tone?: "light" | "dark";
     intro_delay?: number;
+    intro_trigger?: "mount" | "inherit";
     className?: string;
 };
 
@@ -88,11 +89,21 @@ const tone_classes = {
 export function InstallCommand({
     tone = "light",
     intro_delay,
+    intro_trigger = "mount",
     className,
 }: InstallCommandProps) {
     const { copied, copy } = useCopyText(install_command);
     const classes = tone_classes[tone];
     const has_intro = intro_delay !== undefined;
+    const shell_play = useMemo(() => {
+        if (!has_intro) {
+            return { initial: false, animate: "shown" } as const;
+        }
+        if (intro_trigger === "inherit") {
+            return {} as const;
+        }
+        return { initial: "hidden", animate: "shown" } as const;
+    }, [has_intro, intro_trigger]);
     const variants = useMemo(
         () => intro_variants(intro_delay ?? 0),
         [intro_delay],
@@ -100,8 +111,7 @@ export function InstallCommand({
     return (
         <motion.div
             variants={variants.shell}
-            initial={has_intro ? "hidden" : false}
-            animate="shown"
+            {...shell_play}
             className={cn(
                 "inline-flex h-11 max-w-full min-w-0 items-center gap-3 rounded-full pr-1.5 pl-4 font-mono type-small [font-variant-ligatures:none]",
                 classes.shell,
