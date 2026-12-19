@@ -11,6 +11,7 @@ type RevealTextProps = {
     text: string;
     trigger?: RevealTrigger;
     delay?: number;
+    stagger?: number;
     className?: string;
 };
 
@@ -18,12 +19,13 @@ export function RevealText({
     text,
     trigger = "view",
     delay = 0,
+    stagger = motion_timing.word_stagger,
     className,
 }: RevealTextProps) {
     const words = useMemo(() => text.split(" "), [text]);
     const variants = useMemo(
-        () => stagger_variants(motion_timing.word_stagger, delay),
-        [delay],
+        () => stagger_variants(stagger, delay),
+        [stagger, delay],
     );
     return (
         <motion.span

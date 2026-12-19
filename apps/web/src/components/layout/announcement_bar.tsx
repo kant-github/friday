@@ -9,20 +9,28 @@ import {
 } from "motion/react";
 import type { ReactNode } from "react";
 import { TbChevronRight } from "react-icons/tb";
-import { RevealText } from "@/components/motion/reveal_text";
 import { usePrefersReducedMotion } from "@/components/motion/use_prefers_reduced_motion";
 import { Button } from "@/components/ui/button";
+import { entry_timeline } from "@/lib/entry_timeline";
 import { site } from "@/lib/site";
 
 const strip_height = 48;
 const corner_height = 22;
-const open_delay = 0.2;
-const text_delay = 0.75;
-const action_delay = 1.25;
+const ease_out_expo = [0.16, 1, 0.3, 1] as const;
 const open_transition = {
-    duration: 1.1,
-    ease: [0.16, 1, 0.3, 1],
-    delay: open_delay,
+    duration: 1,
+    ease: ease_out_expo,
+    delay: entry_timeline.strip,
+} as const;
+const text_transition = {
+    duration: 0.9,
+    ease: ease_out_expo,
+    delay: entry_timeline.strip_text,
+} as const;
+const action_transition = {
+    duration: 0.9,
+    ease: ease_out_expo,
+    delay: entry_timeline.strip_action,
 } as const;
 
 const announcement = {
@@ -122,13 +130,13 @@ export function AnnouncementBar() {
                 </div>
                 <div className="absolute inset-0 overflow-hidden">
                     <motion.div
-                        className="pointer-events-none absolute inset-y-0 left-0 w-[38%] bg-[linear-gradient(100deg,transparent,rgb(255_255_255/12%)_50%,transparent)]"
+                        className="pointer-events-none absolute inset-y-0 left-0 w-[38%] bg-[linear-gradient(100deg,transparent,rgb(255_255_255/9%)_50%,transparent)]"
                         aria-hidden="true"
                         initial={{ x: "-110%", opacity: 0 }}
                         animate={{ x: "290%", opacity: [0, 1, 1, 0] }}
                         transition={{
                             duration: 1.6,
-                            delay: text_delay,
+                            delay: entry_timeline.strip_shine,
                             ease: [0.4, 0, 0.2, 1],
                         }}
                     />
@@ -150,20 +158,27 @@ export function AnnouncementBar() {
                     >
                         <ScrollFade scroll={scroll} from={4} to={30}>
                             <p className="type-small text-white">
-                                <span className="md:hidden">
-                                    <RevealText
-                                        text={announcement.short_text}
-                                        trigger="mount"
-                                        delay={text_delay}
-                                    />
-                                </span>
-                                <span className="hidden md:inline">
-                                    <RevealText
-                                        text={announcement.long_text}
-                                        trigger="mount"
-                                        delay={text_delay}
-                                    />
-                                </span>
+                                <motion.span
+                                    className="inline-block"
+                                    initial={{
+                                        opacity: 0,
+                                        y: 6,
+                                        filter: "blur(4px)",
+                                    }}
+                                    animate={{
+                                        opacity: 1,
+                                        y: 0,
+                                        filter: "blur(0px)",
+                                    }}
+                                    transition={text_transition}
+                                >
+                                    <span className="md:hidden">
+                                        {announcement.short_text}
+                                    </span>
+                                    <span className="hidden md:inline">
+                                        {announcement.long_text}
+                                    </span>
+                                </motion.span>
                             </p>
                         </ScrollFade>
                         <ScrollFade
@@ -174,24 +189,9 @@ export function AnnouncementBar() {
                         >
                             <motion.div
                                 className="flex"
-                                initial={{
-                                    opacity: 0,
-                                    scale: 0.8,
-                                    x: -10,
-                                    filter: "blur(6px)",
-                                }}
-                                animate={{
-                                    opacity: 1,
-                                    scale: 1,
-                                    x: 0,
-                                    filter: "blur(0px)",
-                                }}
-                                transition={{
-                                    type: "spring",
-                                    duration: 0.8,
-                                    bounce: 0.28,
-                                    delay: action_delay,
-                                }}
+                                initial={{ opacity: 0, x: -8 }}
+                                animate={{ opacity: 1, x: 0 }}
+                                transition={action_transition}
                             >
                                 <span className="hidden sm:flex">
                                     <Button

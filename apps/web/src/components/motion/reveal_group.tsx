@@ -52,6 +52,7 @@ type RevealItemProps = {
     as?: MotionTag;
     kind?: RevealKind;
     distance?: number;
+    blur?: boolean;
     className?: string;
     children: ReactNode;
 };
@@ -60,13 +61,14 @@ export function RevealItem({
     as = "div",
     kind = "rise",
     distance = 16,
+    blur = true,
     className,
     children,
 }: RevealItemProps) {
     const Tag = motion_tags[as] as MotionDiv;
     const variants = useMemo(
-        () => reveal_variants(kind, distance),
-        [kind, distance],
+        () => reveal_variants(kind, distance, 0, blur),
+        [kind, distance, blur],
     );
     return (
         <Tag className={className} variants={variants}>

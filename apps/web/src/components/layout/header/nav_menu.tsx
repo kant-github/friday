@@ -1,3 +1,5 @@
+import { RevealItem } from "@/components/motion/reveal_group";
+
 export type NavItem = {
     label: string;
     href?: string;
@@ -15,7 +17,13 @@ export function NavMenu({ items }: NavMenuProps) {
     return (
         <ul role="list" className="flex">
             {items.map((item) => (
-                <li key={item.label} className="flex">
+                <RevealItem
+                    as="li"
+                    key={item.label}
+                    distance={-6}
+                    blur={false}
+                    className="flex"
+                >
                     {item.href ? (
                         <a href={item.href} className={trigger_class}>
                             <span className={pill_class}>{item.label}</span>
@@ -25,7 +33,7 @@ export function NavMenu({ items }: NavMenuProps) {
                             <span className={pill_class}>{item.label}</span>
                         </button>
                     )}
-                </li>
+                </RevealItem>
             ))}
         </ul>
     );

@@ -13,6 +13,11 @@ const start_offset = 48;
 const cover_ratio = 0.85;
 const max_dim = 0.62;
 const min_scale = 0.955;
+const intro_scale = 1.08;
+const intro_transition = {
+    opacity: { duration: 1.6, ease: [0.4, 0, 0.2, 1] },
+    scale: { duration: 2.8, ease: [0.16, 1, 0.3, 1] },
+} as const;
 
 function useCoverProgress() {
     const { scrollY } = useScroll();
@@ -37,6 +42,30 @@ export function HeroBackdropGate({ children }: HeroBackdropGateProps) {
         set_covered(value >= 1);
     });
     return <div className={covered ? "hidden" : "contents"}>{children}</div>;
+}
+
+type HeroBackdropIntroProps = {
+    delay?: number;
+    children: ReactNode;
+};
+
+export function HeroBackdropIntro({
+    delay = 0,
+    children,
+}: HeroBackdropIntroProps) {
+    return (
+        <motion.div
+            className="absolute inset-0 -z-10"
+            initial={{ opacity: 0, scale: intro_scale }}
+            animate={{ opacity: 1, scale: 1 }}
+            transition={{
+                opacity: { ...intro_transition.opacity, delay },
+                scale: { ...intro_transition.scale, delay },
+            }}
+        >
+            {children}
+        </motion.div>
+    );
 }
 
 export function HeroDim() {
