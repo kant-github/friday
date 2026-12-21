@@ -99,7 +99,7 @@ export function PitchSection({ children }: PitchSectionProps) {
                             <div
                                 className={`absolute grid size-8 translate-x-1/2 -translate-y-1/2 place-items-center bg-page ${cross_class} ${rail_class}`}
                             >
-                                <span className="size-2.5 rounded-full bg-ink" />
+                                <span className="size-2.5 rounded-full bg-mark" />
                                 <MarkLabel
                                     className="absolute top-1/2 right-full -translate-y-1/2 bg-page px-3"
                                 >

@@ -12,10 +12,10 @@ export type ShimmerThemeName =
 
 const bubbles: ShimmerTheme = {
     palette: {
-        deep: [0.62, 0.25, 0.2],
-        mid: [0.9, 0.5, 0.4],
-        haze: [0.95, 0.71, 0.62],
-        light: [0.975, 0.85, 0.79],
+        deep: [0.3, 0.5, 0.4],
+        mid: [0.56, 0.73, 0.64],
+        haze: [0.77, 0.87, 0.82],
+        light: [0.91, 0.95, 0.93],
     },
     shape: `
     vec2 warp = vec2(
@@ -51,10 +51,10 @@ const bubbles: ShimmerTheme = {
 
 const aurora: ShimmerTheme = {
     palette: {
-        deep: [0.05, 0.32, 0.35],
-        mid: [0.16, 0.58, 0.58],
-        haze: [0.46, 0.73, 0.71],
-        light: [0.76, 0.89, 0.87],
+        deep: [0.06, 0.26, 0.16],
+        mid: [0.15, 0.42, 0.28],
+        haze: [0.47, 0.68, 0.57],
+        light: [0.8, 0.9, 0.85],
     },
     shape: `
     vec2 warp = vec2(
@@ -77,10 +77,10 @@ const aurora: ShimmerTheme = {
 
 const swirl: ShimmerTheme = {
     palette: {
-        deep: [0.1, 0.2, 0.52],
-        mid: [0.27, 0.45, 0.86],
-        haze: [0.56, 0.68, 0.93],
-        light: [0.8, 0.86, 0.97],
+        deep: [0.08, 0.4, 0.27],
+        mid: [0.18, 0.61, 0.43],
+        haze: [0.44, 0.76, 0.6],
+        light: [0.84, 0.94, 0.89],
     },
     shape: `
     vec2 warp = vec2(

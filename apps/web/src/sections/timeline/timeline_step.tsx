@@ -61,12 +61,12 @@ export function TimelineStep({
                 variants={dot_variants}
             >
                 {is_current && (
-                    <span className="absolute size-2.5 rounded-full bg-ink" />
+                    <span className="absolute size-2.5 rounded-full bg-mark" />
                 )}
                 <span
                     className={cn(
                         "relative size-2.5 rounded-full transition-colors duration-500 ease-standard",
-                        is_reached ? "bg-ink" : "bg-black/10",
+                        is_reached ? "bg-mark" : "bg-black/10",
                     )}
                 />
             </motion.div>

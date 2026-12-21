@@ -9,7 +9,7 @@ type DotProps = {
 };
 
 const tone_classes: Record<DotTone, string> = {
-    ink: "bg-ink",
+    ink: "bg-mark",
     quiet: "bg-ink/15",
 };
 

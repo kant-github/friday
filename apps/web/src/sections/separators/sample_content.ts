@@ -179,7 +179,7 @@ export const faq_sample: SampleSection = {
     id: "faq",
     label: "FAQ",
     size: "full",
-    rail: "middle",
+    rail: "left",
     title: "Frequently asked questions",
     faded: "short answers before you install",
     questions: [

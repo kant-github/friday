@@ -55,14 +55,7 @@ export function FaqSection() {
         <SectionFrame
             id="faq"
             container_class_name="pb-30 sm:pb-40"
-            lead={
-                <Crosshair
-                    rail="middle"
-                    column={6}
-                    on_edge
-                    label="FAQ"
-                />
-            }
+            lead={<Crosshair rail="left" label="FAQ" />}
         >
             <ContentGrid>
                 <div className="col-span-full mb-12 px-(--inset) sm:mb-16 lg:col-span-5 lg:mb-0">
