@@ -1,7 +1,6 @@
 import { Reveal } from "@/components/motion/reveal";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal_group";
 import { RevealSequence } from "@/components/motion/reveal_part";
-import { BlackHole } from "@/components/shader/black_hole";
 import { ArrowLink } from "@/components/ui/arrow_link";
 import { Button } from "@/components/ui/button";
 import { ContentGrid, SectionFrame } from "@/components/ui/section_frame";

@@ -4,7 +4,7 @@ import { Text } from "@/components/ui/text";
 import { cn } from "@/lib/utils";
 
 type SpecimenProps = {
-    index: string;
+    index?: string;
     name: string;
     note: string;
     dark?: boolean;
@@ -27,9 +27,11 @@ export function Specimen({
                 )}
             >
                 <Text as="h3" size="lead">
-                    <span className="pr-3 font-mono text-[0.7em] text-faded">
-                        {index}
-                    </span>
+                    {index && (
+                        <span className="pr-3 font-mono text-[0.7em] text-faded">
+                            {index}
+                        </span>
+                    )}
                     {name}
                 </Text>
                 <Text

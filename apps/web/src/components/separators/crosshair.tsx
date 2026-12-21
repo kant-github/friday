@@ -70,12 +70,16 @@ const dot_variants = part_variants("pop");
 const label_variants = part_variants("fade", 0.7);
 
 function line_variants(key: "scaleX" | "scaleY", delay: number): Variants {
+    const transition = { ...motion_presets.reveal, duration: 1.2, delay };
+    if (key === "scaleX") {
+        return {
+            hidden: { scaleX: 0 },
+            shown: { scaleX: 1, transition },
+        };
+    }
     return {
-        hidden: { [key]: 0 },
-        shown: {
-            [key]: 1,
-            transition: { ...motion_presets.reveal, duration: 1.2, delay },
-        },
+        hidden: { scaleY: 0 },
+        shown: { scaleY: 1, transition },
     };
 }
 

@@ -38,10 +38,13 @@ export function ScrollFillText({
     total,
 }: ScrollFillTextProps) {
     const words = useMemo(() => {
-        let position = offset;
-        return text.split(" ").map((word) => {
-            const start = position;
-            position += word.length;
+        const parts = text.split(" ");
+        return parts.map((word, index) => {
+            const before = parts.slice(0, index);
+            const start = before.reduce(
+                (sum, part) => sum + part.length,
+                offset,
+            );
             return { word, start };
         });
     }, [text, offset]);
