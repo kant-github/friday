@@ -1,6 +1,7 @@
 import { Reveal } from "@/components/motion/reveal";
 import { RevealGroup, RevealItem } from "@/components/motion/reveal_group";
 import { RevealSequence } from "@/components/motion/reveal_part";
+import { BlackHole } from "@/components/shader/black_hole";
 import { ArrowLink } from "@/components/ui/arrow_link";
 import { Button } from "@/components/ui/button";
 import { ContentGrid, SectionFrame } from "@/components/ui/section_frame";
@@ -8,6 +9,7 @@ import { SectionTitle } from "@/components/ui/section_heading";
 import { section_timing, title_span } from "@/lib/section_motion";
 import { site } from "@/lib/site";
 import { CapabilityItem, type Capability } from "./capability_item";
+import { Crosshair } from "@/components/separators/crosshair";
 
 const coming_label = "Soon";
 const title = "Everything the harness can reach";
@@ -61,8 +63,13 @@ const item_class =
 
 export function HarnessSection() {
     return (
-        <SectionFrame id="harness">
-            <div className="pt-40 sm:pt-50">
+        <SectionFrame
+            id="harness"
+            className="overflow-x-clip"
+            lead={<Crosshair rail="right" label="Harness" />}
+        >
+            {/*<BlackHole className="absolute top-[20.5rem] right-[calc((100%_-_100vw)/2)] hidden w-[clamp(30rem,37.5vw,45rem)] -translate-y-1/2 lg:block" />*/}
+            <div className="relative">
                 <ContentGrid className="items-start gap-y-9 lg:grid-rows-[auto_1fr] lg:gap-y-0">
                     <div className="col-span-full px-(--inset) lg:col-span-5 lg:col-start-1 lg:row-start-1">
                         <SectionTitle

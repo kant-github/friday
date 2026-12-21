@@ -12,9 +12,11 @@ import { site } from "@/lib/site";
 import { CodeVisual, type CodeToken } from "./code_visual";
 import { UseCaseCard, type UseCase } from "./use_case_card";
 import { BrowserStoryVisual } from "./browser_story/browser_story_visual";
+import { ConnectorTreeVisual } from "./connector_tree/connector_tree_visual";
 import { GuideBookVisual } from "./guide_book/guide_book_visual";
 import { ShimmerBackdrop } from "./shimmer/shimmer_backdrop";
 import { TextCard, type TextFeature } from "./text_card";
+import { Crosshair } from "@/components/separators/crosshair";
 
 const install_tokens: CodeToken[] = install_command
     .split(" ")
@@ -39,13 +41,17 @@ const design_card: UseCase = {
     scene_title: "Frontend Design Guide",
 };
 
-const figma_feature: TextFeature = {
+const figma_card: UseCase = {
     id: "figma",
-    eyebrow: "Figma connector",
-    availability: "coming",
     title: "Connect Figma and build from the real design",
     body: `${site.name} reads your frames, layers, and styles, then writes components that match them.`,
-    tags: ["Frames", "Variables", "Styles", "Components"],
+    tool: { name: "figma connector", availability: "coming" },
+    metric: "Frames, layers, and styles",
+    href: "#how-it-works",
+    theme: "moss",
+    scene: "connector",
+    scene_title: "Figma",
+    scene_leaves: ["Frames", "Layers", "Styles"],
 };
 
 const install_card: UseCase = {
@@ -61,8 +67,8 @@ const install_card: UseCase = {
 
 const entries: FeatureEntry[] = [
     { kind: "media", use_case: install_card },
+    { kind: "media", use_case: figma_card },
     { kind: "media", use_case: design_card },
-    { kind: "text", feature: figma_feature },
 ];
 
 function card_background(use_case: UseCase) {
@@ -84,6 +90,19 @@ function card_visual(use_case: UseCase) {
     if (use_case.scene === "guide" && use_case.scene_title) {
         return <GuideBookVisual title={use_case.scene_title} />;
     }
+    if (
+        use_case.scene === "connector" &&
+        use_case.scene_title &&
+        use_case.scene_leaves
+    ) {
+        return (
+            <ConnectorTreeVisual
+                source={use_case.scene_title}
+                kind="connector"
+                leaves={use_case.scene_leaves}
+            />
+        );
+    }
     if (!use_case.command) {
         return undefined;
     }
@@ -100,7 +119,8 @@ export function UseCasesSection() {
     return (
         <SectionFrame
             id="features"
-            container_class_name="flow-root pt-40 sm:pt-50"
+            container_class_name="flow-root"
+            lead={<Crosshair rail="left" label="Use cases" />}
         >
             <div className="-mx-px grid grid-cols-12 gap-x-(--gutter) px-(--gutter)">
                 <div className="col-span-full px-(--inset) sm:col-span-10 lg:col-span-8">

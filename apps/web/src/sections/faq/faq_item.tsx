@@ -25,8 +25,7 @@ const content_transition = { duration: 0.2, ease: [0, 0, 0.2, 1] } as const;
 
 const row_class = "relative isolate first:-mt-5";
 
-const line_class =
-    "h-0.5 bg-size-[6px_100%] bg-[repeating-radial-gradient(circle,rgb(0_0_0/15%)_0_1px,transparent_1px_6px)]";
+const line_class = "h-px bg-divider";
 
 const item_class = [
     "border-b-0",

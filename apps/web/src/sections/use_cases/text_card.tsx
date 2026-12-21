@@ -34,7 +34,7 @@ export function TextCard({ feature, coming_label, index = 0 }: TextCardProps) {
             initial="hidden"
             whileInView="shown"
             viewport={section_viewport}
-            className="flex min-w-0 flex-col justify-between gap-12 rounded-[0.75rem] bg-stone p-6 shadow-[3px_4px_8px_-3px_rgb(0_0_0/0.1),8px_14px_24px_-12px_rgb(0_0_0/0.13)] ring-[0.5px] ring-black/[0.125] sm:rounded-card sm:p-8"
+            className="flex min-w-0 flex-col justify-between gap-12 rounded-[0.75rem] p-6 card-surface sm:rounded-card sm:p-8"
         >
             <div className="flex flex-col gap-5">
                 <RevealPart className="flex h-5 items-center gap-2.5">

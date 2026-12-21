@@ -6,6 +6,7 @@ type SectionFrameProps = {
     ref?: Ref<HTMLElement>;
     id?: string;
     band_lines?: boolean;
+    lead?: ReactNode;
     className?: string;
     container_class_name?: string;
     children: ReactNode;
@@ -16,6 +17,7 @@ export function SectionFrame({
     ref,
     id,
     band_lines = false,
+    lead,
     className,
     container_class_name,
     children,
@@ -30,6 +32,7 @@ export function SectionFrame({
                 className,
             )}
         >
+            {lead}
             <div
                 className={cn("page-container relative", container_class_name)}
             >

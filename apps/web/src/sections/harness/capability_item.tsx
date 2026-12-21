@@ -3,7 +3,11 @@ import {
     type Availability,
 } from "@/components/ui/availability_chip";
 import { RevealPart } from "@/components/motion/reveal_part";
+import { cn } from "@/lib/utils";
 import { CapabilityIcon, type CapabilityIconKind } from "./capability_icon";
+
+const chip_halo_class =
+    "relative isolate before:absolute before:-inset-x-3 before:-inset-y-2 before:-z-10 before:rounded-full before:bg-page before:blur-[6px] before:content-['']";
 
 export type Capability = {
     id: string;
@@ -33,7 +37,14 @@ export function CapabilityItem({
             >
                 {capability.label}
             </RevealPart>
-            <RevealPart as="span" kind="fade" className="ml-auto flex">
+            <RevealPart
+                as="span"
+                kind="fade"
+                className={cn(
+                    "ml-auto flex",
+                    capability.availability === "coming" && chip_halo_class,
+                )}
+            >
                 <AvailabilityChip
                     availability={capability.availability}
                     label={coming_label}

@@ -92,6 +92,11 @@
     --gutter: 0.5rem;
     --inset: 1rem;
 
+    --mark-dot: 0.625rem;
+    --mark-knockout: 2rem;
+    --mark-surface: var(--page);
+    --rail-pitch: 14%;
+
     --type-display-size: 2.5rem;
     --type-display-leading: 2.75rem;
     --type-title-size: 2rem;
@@ -144,6 +149,33 @@
     --line: rgb(255 255 255 / 9%);
     --border: rgb(255 255 255 / 10%);
     color-scheme: dark;
+}
+
+@utility card-surface {
+    --color-muted: #737373;
+    background-color: #f4f4f4;
+    box-shadow:
+        0 0 0 0.5px rgb(0 0 0 / 10%),
+        2px 3px 6px -3px rgb(0 0 0 / 6%),
+        6px 10px 20px -12px rgb(0 0 0 / 8%);
+    transition:
+        translate 400ms var(--ease-soft),
+        box-shadow 400ms var(--ease-soft);
+
+    @media (hover: hover) {
+        &:hover {
+            box-shadow:
+                0 0 0 0.5px rgb(0 0 0 / 12.5%),
+                3px 5px 10px -4px rgb(0 0 0 / 8%),
+                8px 16px 28px -14px rgb(0 0 0 / 11%);
+        }
+    }
+
+    @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+        &:hover {
+            translate: 0 -2px;
+        }
+    }
 }
 
 @utility page-container {

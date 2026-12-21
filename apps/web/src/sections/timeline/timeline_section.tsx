@@ -43,7 +43,7 @@ export function TimelineSection() {
     );
     return (
         <SectionFrame id="timeline">
-            <div className="pt-40 sm:pt-50">
+            <div className="pt-24 sm:pt-32">
                 <ContentGrid className="items-start gap-y-12 sm:gap-y-16">
                     <div className="col-span-full px-(--inset) lg:sticky lg:top-32 lg:col-span-5">
                         <SectionTitle

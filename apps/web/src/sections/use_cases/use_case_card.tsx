@@ -3,6 +3,7 @@
 import { useMemo, type ReactNode } from "react";
 import { motion } from "motion/react";
 import { RevealPart } from "@/components/motion/reveal_part";
+import { AvailabilityChip } from "@/components/ui/availability_chip";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { card_variants } from "@/lib/motion_variants";
@@ -19,8 +20,9 @@ export type UseCase = {
     metric: string;
     href: string;
     theme?: ShimmerThemeName;
-    scene?: "browser" | "guide";
+    scene?: "browser" | "guide" | "connector";
     scene_title?: string;
+    scene_leaves?: string[];
     command?: CodeToken[];
 };
 
@@ -48,7 +50,7 @@ export function UseCaseCard({
             initial="hidden"
             whileInView="shown"
             viewport={section_viewport}
-            className="flex min-w-0 flex-col overflow-hidden rounded-[0.75rem] bg-stone pb-[calc(var(--inset)+0.5rem)] shadow-[3px_4px_8px_-3px_rgb(0_0_0/0.1),8px_14px_24px_-12px_rgb(0_0_0/0.13)] ring-[0.5px] ring-black/[0.125] sm:rounded-card"
+            className="flex min-w-0 flex-col overflow-hidden rounded-[0.75rem] pb-[calc(var(--inset)+0.5rem)] card-surface sm:rounded-card"
         >
             <div className="@container relative isolate grid aspect-[3/2] w-full grid-cols-[minmax(0,1fr)] grid-rows-[minmax(0,1fr)] overflow-hidden p-(--inset)">
                 {background}
@@ -72,16 +74,25 @@ export function UseCaseCard({
                         <ToolTag
                             tool={use_case.tool}
                             coming_label={coming_label}
+                            hide_chip
                             className="col-start-1 row-start-1"
                         />
-                        <Text
-                            size="small"
-                            tone="muted"
-                            wrap="pretty"
-                            className="col-start-1 row-start-2"
-                        >
-                            {use_case.metric}
-                        </Text>
+                        {use_case.tool.availability === "coming" ? (
+                            <AvailabilityChip
+                                availability="coming"
+                                label={coming_label}
+                                className="col-start-1 row-start-2 justify-self-start"
+                            />
+                        ) : (
+                            <Text
+                                size="small"
+                                tone="muted"
+                                wrap="pretty"
+                                className="col-start-1 row-start-2"
+                            >
+                                {use_case.metric}
+                            </Text>
+                        )}
                         <Button
                             size="sm"
                             href={use_case.href}

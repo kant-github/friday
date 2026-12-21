@@ -4,6 +4,7 @@ import { ContentSheet } from "@/components/layout/content_sheet";
 import { FooterReveal } from "@/components/layout/footer_reveal";
 import { CtaBand } from "@/components/layout/cta_band";
 import { SiteHeader } from "@/components/layout/site_header";
+import { DetailsSection } from "@/sections/details/details_section";
 import { FaqSection } from "@/sections/faq/faq_section";
 import { HarnessSection } from "@/sections/harness/harness_section";
 import { HeroSection } from "@/sections/hero/hero_section";
@@ -22,9 +23,10 @@ export default function HomePage() {
             <main>
                 <HeroSection />
                 <ContentSheet>
-                    <HarnessSection />
                     <TimelineSection />
                     <UseCasesSection />
+                    <HarnessSection />
+                    <DetailsSection />
                     <HowItWorksSection />
                     <PitchSection>
                         <ResourcesSection />

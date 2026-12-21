@@ -12,10 +12,16 @@ export type ToolTagData = {
 type ToolTagProps = {
     tool: ToolTagData;
     coming_label: string;
+    hide_chip?: boolean;
     className?: string;
 };
 
-export function ToolTag({ tool, coming_label, className }: ToolTagProps) {
+export function ToolTag({
+    tool,
+    coming_label,
+    hide_chip = false,
+    className,
+}: ToolTagProps) {
     return (
         <span
             className={cn(
@@ -24,10 +30,12 @@ export function ToolTag({ tool, coming_label, className }: ToolTagProps) {
             )}
         >
             <span className="min-w-0 truncate">{tool.name}</span>
-            <AvailabilityChip
-                availability={tool.availability}
-                label={coming_label}
-            />
+            {!hide_chip && (
+                <AvailabilityChip
+                    availability={tool.availability}
+                    label={coming_label}
+                />
+            )}
         </span>
     );
 }

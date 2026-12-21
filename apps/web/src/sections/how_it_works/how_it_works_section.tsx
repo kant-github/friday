@@ -7,6 +7,7 @@ import { section_timing, title_span } from "@/lib/section_motion";
 import { site } from "@/lib/site";
 import { ShimmerBackdrop } from "@/components/shader/shimmer_backdrop";
 import { HarnessTerminal } from "./terminal/harness_terminal";
+import { Crosshair } from "@/components/separators/crosshair";
 
 const title = `How ${site.name} works`;
 const faded = "one loop: think, use a tool, read the result";
@@ -14,8 +15,11 @@ const after_title = title_span(title, faded) + section_timing.beat;
 
 export function HowItWorksSection() {
     return (
-        <SectionFrame id="how-it-works">
-            <div className="pt-40 sm:pt-50">
+        <SectionFrame
+            id="how-it-works"
+            lead={<Crosshair rail="left" label="How it works" />}
+        >
+            <div>
                 <ContentGrid>
                     <div className="col-span-full px-(--inset) sm:col-span-10 lg:col-span-8">
                         <SectionTitle title={title} faded={faded} />
