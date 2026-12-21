@@ -8,6 +8,9 @@ import {
     install_command,
     install_note,
 } from "@/components/ui/install_command";
+import { Reveal } from "@/components/motion/reveal";
+import { Text } from "@/components/ui/text";
+import { section_timing, title_span } from "@/lib/section_motion";
 import { site } from "@/lib/site";
 import { CodeVisual, type CodeToken } from "./code_visual";
 import { UseCaseCard, type UseCase } from "./use_case_card";
@@ -115,6 +118,12 @@ function card_visual(use_case: UseCase) {
     );
 }
 
+const title = `What ${site.name} does for you`;
+const faded = "from one install line to real design";
+const description =
+    "Install it with one line and start a session right away. It already knows good frontend design, and soon it will read your Figma frames and turn them into real components.";
+const after_title = title_span(title, faded) + section_timing.beat;
+
 export function UseCasesSection() {
     return (
         <SectionFrame
@@ -123,11 +132,18 @@ export function UseCasesSection() {
             lead={<Crosshair rail="left" label="Use cases" />}
         >
             <div className="-mx-px grid grid-cols-12 gap-x-(--gutter) px-(--gutter)">
-                <div className="col-span-full px-(--inset) sm:col-span-10 lg:col-span-8">
-                    <SectionTitle
-                        title={`What ${site.name} does for you`}
-                        faded="from one install line to real design"
-                    />
+                <div className="col-span-full px-(--inset) lg:col-span-10">
+                    <SectionTitle title={title} faded={faded} />
+                    <Reveal delay={after_title} className="mt-6 sm:mt-8">
+                        <Text
+                            size="small"
+                            tone="inherit"
+                            wrap="pretty"
+                            className="max-w-2xl text-faded/80"
+                        >
+                            {description}
+                        </Text>
+                    </Reveal>
                 </div>
             </div>
             <ul className="-mx-px mt-12 grid grid-cols-1 gap-(--gutter) px-(--gutter) sm:mt-16 sm:grid-cols-2 lg:grid-cols-3">

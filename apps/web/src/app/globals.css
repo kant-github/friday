@@ -22,7 +22,7 @@
     --color-faded: #a59f97;
     --color-stone: #f5f3f1;
     --color-night: #0c0a09;
-    --color-mark: #2a6b4a;
+    --color-mark: var(--color-ink);
     --color-divider: rgb(0 0 0 / 10%);
     --color-code-token: #052f70;
     --color-hover-light: #faf8f8;
@@ -144,7 +144,7 @@
 
 @utility dark-surface {
     --color-ink: #f4f2ef;
-    --color-mark: #6fc199;
+    --color-mark: var(--color-ink);
     --color-muted: rgb(244 242 239 / 62%);
     --color-faded: rgb(244 242 239 / 42%);
     --color-divider: rgb(255 255 255 / 10%);
