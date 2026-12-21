@@ -55,10 +55,17 @@ export function FaqSection() {
         <SectionFrame
             id="faq"
             container_class_name="pb-10 sm:pb-14"
-            lead={<Crosshair rail="left" label="FAQ" />}
+            lead={
+                <Crosshair
+                    rail="left"
+                    tail="long"
+                    label="FAQ"
+                    className="[--cross-below:2.75rem] sm:[--cross-below:3.5rem]"
+                />
+            }
         >
             <ContentGrid>
-                <div className="col-span-full mb-12 px-(--inset) sm:mb-16 lg:col-span-5 lg:mb-0">
+                <div className="col-span-full mb-12 px-(--inset) pl-[calc(var(--inset)+1.75rem)] sm:mb-16 sm:pl-[calc(var(--inset)+2.5rem)] lg:col-span-5 lg:mb-0">
                     <SectionTitle
                         title="Frequently asked questions"
                         faded="short answers before you install"

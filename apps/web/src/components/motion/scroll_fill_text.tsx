@@ -1,6 +1,11 @@
 "use client";
 
-import { motion, useTransform, type MotionValue } from "motion/react";
+import {
+    motion,
+    useTransform,
+    type MotionStyle,
+    type MotionValue,
+} from "motion/react";
 import { usePrefersReducedMotion } from "./use_prefers_reduced_motion";
 
 const spread = 8;
@@ -32,6 +37,10 @@ export function ScrollFillText({
         progress,
         (value) => `${((value * count - offset) / length) * 100}%`,
     );
+    const fill_style = {
+        "--fill_from": fill_from,
+        "--fill_to": fill_to,
+    } as MotionStyle;
     if (reduce_motion) {
         return <span aria-hidden="true">{text}</span>;
     }
@@ -39,7 +48,7 @@ export function ScrollFillText({
         <motion.span
             aria-hidden="true"
             className={fill_class}
-            style={{ "--fill_from": fill_from, "--fill_to": fill_to }}
+            style={fill_style}
         >
             {text}
         </motion.span>
