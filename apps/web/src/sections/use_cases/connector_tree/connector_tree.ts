@@ -30,7 +30,8 @@ export class ConnectorTree {
 
     leaves(): TreeLeaf[] {
         return this.labels.map((label, index) => {
-            const right = this.options.first_right + index * this.options.step_x;
+            const right =
+                this.options.first_right + index * this.options.step_x;
             const y = this.options.root_y + (index + 1) * this.options.step_y;
             return { label, right, y, path: this.branch(index, right, y) };
         });

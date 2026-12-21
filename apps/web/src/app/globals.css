@@ -208,7 +208,7 @@
 
 @utility type-display {
     font-family: var(--font-display);
-    font-weight: 300;
+    font-weight: 400;
     font-size: var(--type-display-size);
     line-height: var(--type-display-leading);
     letter-spacing: -0.03em;
@@ -217,7 +217,7 @@
 
 @utility type-title {
     font-family: var(--font-display);
-    font-weight: 300;
+    font-weight: 400;
     font-size: var(--type-title-size);
     line-height: var(--type-title-leading);
     letter-spacing: -0.02em;

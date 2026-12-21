@@ -133,7 +133,10 @@ export function Crosshair({
                                 "absolute top-(--cross-y) right-0 h-px origin-right",
                                 is_quiet ? "w-[50vw]" : "w-screen",
                             )}
-                            style={line_background("x", is_quiet ? "start" : "none")}
+                            style={line_background(
+                                "x",
+                                is_quiet ? "start" : "none",
+                            )}
                             variants={rule_variants}
                         />
                         <motion.div
@@ -142,7 +145,10 @@ export function Crosshair({
                                 "absolute top-(--cross-y) left-0 h-px origin-left",
                                 is_quiet ? "w-[50vw]" : "w-screen",
                             )}
-                            style={line_background("x", is_quiet ? "end" : "none")}
+                            style={line_background(
+                                "x",
+                                is_quiet ? "end" : "none",
+                            )}
                             variants={rule_variants}
                         />
                         {spec.rail_up && (

@@ -168,9 +168,7 @@ export class HarnessStory {
     }
 
     visible_output(step: WorkStep, time: StoryTime) {
-        const count = Math.floor(
-            time.progress(step.span) * step.output.length,
-        );
+        const count = Math.floor(time.progress(step.span) * step.output.length);
         return step.output.slice(0, count);
     }
 

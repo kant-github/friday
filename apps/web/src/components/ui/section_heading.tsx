@@ -37,7 +37,7 @@ export function SectionTitle({
                 {...play_props(trigger)}
             >
                 <MaskedWords text={title} />{" "}
-                <span className="block text-faded">
+                <span className="block font-light text-faded">
                     <MaskedWords text={faded} />
                 </span>
             </motion.span>

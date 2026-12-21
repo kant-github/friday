@@ -12,10 +12,7 @@ type SampleSectionProps = {
 export function SampleBody({ section, className }: SampleSectionProps) {
     return (
         <div
-            className={cn(
-                "page-container space-y-12 sm:space-y-16",
-                className,
-            )}
+            className={cn("page-container space-y-12 sm:space-y-16", className)}
         >
             {section.title && <SampleHead section={section} />}
             {section.cards && <SampleCards cards={section.cards} />}

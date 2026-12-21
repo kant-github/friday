@@ -28,9 +28,7 @@ function ApprovalMenu({ pressed }: { pressed: boolean }) {
             <div>
                 <span
                     className={cn(
-                        pressed
-                            ? "bg-neutral-900 text-white"
-                            : "text-cyan-700",
+                        pressed ? "bg-neutral-900 text-white" : "text-cyan-700",
                     )}
                 >
                     › 1. Yes, run it

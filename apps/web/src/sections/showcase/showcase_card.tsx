@@ -37,11 +37,7 @@ const slot_class: Record<ShowcaseSlot, string> = {
 const card_shadow =
     "shadow-[0_0_0_0.5px_rgb(0_0_0/10%),4px_8px_16px_-6px_rgb(0_0_0/8%),12px_28px_56px_-18px_rgb(0_0_0/16%)]";
 
-export function ShowcaseCard({
-    item,
-    index,
-    scrolled,
-}: ShowcaseCardProps) {
+export function ShowcaseCard({ item, index, scrolled }: ShowcaseCardProps) {
     const path = useMemo(() => new CardPath(index), [index]);
     const y = useTransform(scrolled, (value) => path.y(value));
     return (
