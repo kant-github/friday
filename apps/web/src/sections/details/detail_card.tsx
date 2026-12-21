@@ -21,6 +21,7 @@ import { RevealPart } from "@/components/motion/reveal_part";
 import { Text } from "@/components/ui/text";
 import { card_variants } from "@/lib/motion_variants";
 import { section_viewport } from "@/lib/section_motion";
+import { cn } from "@/lib/utils";
 
 export type DetailIconKind =
     | "loop"
@@ -51,29 +52,50 @@ const icons: Record<DetailIconKind, IconType> = {
     lock: TbLock,
 };
 
+export type DetailShape = "single" | "wide" | "tall";
+
 export type Detail = {
     id: string;
     eyebrow: string;
     icon: DetailIconKind;
     title: string;
     body: string;
+    shape?: DetailShape;
+    place: string;
+    index: number;
+};
+
+const shape_classes: Record<DetailShape, string> = {
+    single: "",
+    wide: "col-span-2",
+    tall: "col-span-2 lg:col-span-1",
+};
+
+const text_classes: Record<DetailShape, string> = {
+    single: "",
+    wide: "max-w-[26rem]",
+    tall: "",
 };
 
 type DetailCardProps = {
     detail: Detail;
-    index?: number;
 };
 
-export function DetailCard({ detail, index = 0 }: DetailCardProps) {
-    const variants = useMemo(() => card_variants(index), [index]);
+export function DetailCard({ detail }: DetailCardProps) {
+    const variants = useMemo(() => card_variants(detail.index), [detail.index]);
     const Icon = icons[detail.icon];
+    const shape = detail.shape ?? "single";
     return (
         <motion.li
             variants={variants}
             initial="hidden"
             whileInView="shown"
             viewport={section_viewport}
-            className="flex min-h-48 min-w-0 flex-col justify-between gap-6 rounded-[0.75rem] p-5 lg:aspect-square card-surface sm:rounded-card"
+            className={cn(
+                "flex min-h-48 min-w-0 flex-col justify-between gap-6 rounded-[0.75rem] p-5 card-surface sm:rounded-card lg:min-h-56 xl:min-h-60",
+                shape_classes[shape],
+                detail.place,
+            )}
         >
             <RevealPart className="flex items-center justify-between gap-3">
                 <span className="font-mono type-micro text-muted [font-variant-ligatures:none]">
@@ -83,9 +105,15 @@ export function DetailCard({ detail, index = 0 }: DetailCardProps) {
                     <Icon size={24} strokeWidth={1.25} aria-hidden />
                 </span>
             </RevealPart>
-            <div className="flex flex-col gap-1.5">
+            <div className={cn("flex flex-col gap-3", text_classes[shape])}>
                 <RevealPart>
-                    <Text as="h3" size="body" strong wrap="balance">
+                    <Text
+                        as="h3"
+                        size="body"
+                        strong
+                        wrap="balance"
+                        className="leading-[1.3em] [--leading:1.3em]"
+                    >
                         {detail.title}
                     </Text>
                 </RevealPart>

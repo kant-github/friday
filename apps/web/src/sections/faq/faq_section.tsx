@@ -54,7 +54,7 @@ export function FaqSection() {
     return (
         <SectionFrame
             id="faq"
-            container_class_name="pb-30 sm:pb-40"
+            container_class_name="pb-10 sm:pb-14"
             lead={<Crosshair rail="left" label="FAQ" />}
         >
             <ContentGrid>

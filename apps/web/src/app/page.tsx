@@ -8,7 +8,6 @@ import { DetailsSection } from "@/sections/details/details_section";
 import { FaqSection } from "@/sections/faq/faq_section";
 import { HarnessSection } from "@/sections/harness/harness_section";
 import { HeroSection } from "@/sections/hero/hero_section";
-import { HowItWorksSection } from "@/sections/how_it_works/how_it_works_section";
 import { PitchSection } from "@/sections/pitch/pitch_section";
 import { ResourcesSection } from "@/sections/resources/resources_section";
 import { ShowcaseSection } from "@/sections/showcase/showcase_section";
@@ -27,12 +26,11 @@ export default function HomePage() {
                     <TimelineSection />
                     <UseCasesSection />
                     <ShowcaseSection />
-                    <HowItWorksSection />
+                    <HarnessSection />
+                    <DetailsSection />
                     <PitchSection>
                         <ResourcesSection />
                     </PitchSection>
-                    <HarnessSection />
-                    <DetailsSection />
                     <FaqSection />
                     <VoyageSection />
                 </ContentSheet>
