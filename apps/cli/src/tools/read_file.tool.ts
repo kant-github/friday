@@ -5,6 +5,7 @@ export default class ReadFileTool implements Tool {
     static readonly MAX_CHARACTER: number = 20_000;
     readonly name: string = "read_file";
     readonly description: string = "Read a text file and return its contents.";
+    readonly requires_approval: boolean = false;
     readonly input_schema = z.object({
         path: z
             .string()

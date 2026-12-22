@@ -2,6 +2,8 @@
 import { render } from "ink";
 import { Command } from "commander";
 import App from "./src/ui/App";
+import TerminalBackground from "./src/ui/terminal_background";
+import { color } from "./src/ui/theme";
 import EnvConfig from "./src/cfg/env.config";
 import ModelClient from "./src/model/model";
 import History from "./src/cfg/history/history";
@@ -30,6 +32,7 @@ const program = new Command()
             registry,
         );
         if (process.stdout.isTTY) {
+            TerminalBackground.apply(color.bg);
             render(
                 <App
                     agent={agent}

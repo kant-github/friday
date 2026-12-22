@@ -1,10 +1,17 @@
-import { homedir } from "node:os";
-import { Box, Text, useWindowSize } from "ink";
+import { useEffect, useState } from "react";
+import { Box, useWindowSize } from "ink";
 import type Agent from "../core/agent";
+import ApprovalPrompt from "./ApprovalPrompt";
+import Format from "./format";
+import Header from "./Header";
+import MouseWheel from "./mouse_wheel";
 import PromptBox from "./PromptBox";
+import ShortcutsPanel from "./ShortcutsPanel";
+import StatusBar, { type StatusMode } from "./StatusBar";
 import Transcript from "./Transcript";
+import Welcome from "./Welcome";
 import { useAgent } from "./useAgent";
-import { color } from "./theme";
+import { color, space } from "./theme";
 
 export interface AppProps {
     agent: Agent;
@@ -13,68 +20,84 @@ export interface AppProps {
     version: string;
 }
 
-function shortCwd(max: number): string {
-    const home = homedir();
-    const cwd = process.cwd();
-    const path = cwd.startsWith(home) ? "~" + cwd.slice(home.length) : cwd;
-    return path.length > max ? "…" + path.slice(path.length - max + 1) : path;
-}
-
 export default function App({ agent, prompt, model, version }: AppProps) {
-    const { cells, running, submit } = useAgent(agent);
+    const { cells, running, pending_approval, submit, answer } =
+        useAgent(agent);
     const { columns, rows } = useWindowSize();
-    const showHeader = rows >= 10;
-    const showStatus = rows >= 6;
-    const cwd = shortCwd(Math.max(8, columns - model.length - 10));
+    const [help_open, setHelpOpen] = useState(false);
+    const [lines_below, setLinesBelow] = useState(0);
+
+    useEffect(() => MouseWheel.enable(), []);
+
+    const show_header = rows >= 14;
+    const show_status = rows >= 8;
+    const show_help = help_open && !pending_approval && rows >= 16;
+    const inner_width = Math.max(10, columns - space.page * 2);
+    const user_turns = cells.filter((cell) => cell.type === "user").length;
+    const mode: StatusMode = pending_approval
+        ? "approval"
+        : running
+          ? "working"
+          : "ready";
 
     return (
-        <Box flexDirection="column" width={columns} height={rows}>
-            {showHeader && (
-                <Box flexDirection="column" paddingLeft={2} paddingTop={1}>
-                    <Text>
-                        <Text color={color.accent} bold>
-                            {">_ "}
-                        </Text>
-                        <Text bold>friday</Text>
-                        <Text color={color.muted}> (v{version})</Text>
-                    </Text>
-                    <Text color={color.muted}>
-                        {"   "}
-                        {cwd}
-                    </Text>
-                </Box>
+        <Box
+            flexDirection="column"
+            width={columns}
+            height={rows}
+            backgroundColor={color.bg}
+        >
+            {show_header && (
+                <Header
+                    width={columns}
+                    version={version}
+                    model={model}
+                    cwd={Format.short_cwd(Math.max(8, inner_width))}
+                />
+            )}
+            {cells.length === 0 ? (
+                <Welcome />
+            ) : (
+                <Transcript
+                    cells={cells}
+                    follow_token={user_turns}
+                    onScroll={setLinesBelow}
+                />
             )}
             <Box
-                flexGrow={1}
                 flexDirection="column"
-                justifyContent="flex-end"
-                overflow="hidden"
+                flexShrink={0}
+                paddingX={space.page}
+                paddingTop={1}
+                gap={1}
             >
-                <Transcript cells={cells} />
+                {show_help && <ShortcutsPanel width={inner_width} />}
+                {pending_approval ? (
+                    <ApprovalPrompt
+                        width={inner_width}
+                        command={pending_approval.command}
+                        onAnswer={answer}
+                    />
+                ) : (
+                    <PromptBox
+                        width={inner_width}
+                        busy={running}
+                        initial_value={prompt}
+                        onSubmit={(text) => {
+                            setHelpOpen(false);
+                            void submit(text);
+                        }}
+                        onHelp={() => setHelpOpen((old) => !old)}
+                        onEscape={() => setHelpOpen(false)}
+                    />
+                )}
             </Box>
-            <Box paddingX={1}>
-                <PromptBox
-                    width={Math.max(8, columns - 2)}
-                    initialValue={prompt}
-                    onSubmit={submit}
+            {show_status && (
+                <StatusBar
+                    mode={mode}
+                    lines_below={cells.length === 0 ? 0 : lines_below}
+                    help_open={show_help}
                 />
-            </Box>
-            {showStatus && (
-                <Box flexDirection="column" paddingLeft={3}>
-                    <Text>
-                        {model}
-                        <Text color={color.muted}> · {cwd}</Text>
-                    </Text>
-                    <Text color={color.faint}>
-                        {running ? (
-                            "working…"
-                        ) : (
-                            <>
-                                <Text color={color.muted}>ctrl+c</Text> to quit
-                            </>
-                        )}
-                    </Text>
-                </Box>
             )}
         </Box>
     );

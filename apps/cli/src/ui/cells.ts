@@ -9,4 +9,5 @@ export type Cell =
           status: "running" | "done";
           duration_ms: number | null;
       }
-    | { type: "error"; text: string };
+    | { type: "error"; text: string }
+    | { type: "notice"; text: string };

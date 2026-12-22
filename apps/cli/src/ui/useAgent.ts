@@ -1,6 +1,7 @@
 import { useState } from "react";
 import type Agent from "../core/agent";
 import type { EventMsg } from "../core/events";
+import type { ReviewDecision } from "../core/op";
 import type { Cell } from "./cells";
 
 export class CellReducer {
@@ -40,15 +41,31 @@ export class CellReducer {
                 );
             case "error":
                 return [...cells, { type: "error", text: msg.message }];
+            case "turn_aborted":
+                return [
+                    ...cells,
+                    {
+                        type: "notice",
+                        text: "Stopped. Waiting for your next message.",
+                    },
+                ];
             default:
                 return cells;
         }
     }
 }
 
+export interface PendingApproval {
+    turn_id: string;
+    call_id: string;
+    command: string;
+}
+
 export function useAgent(agent: Agent) {
     const [cells, setCells] = useState<Cell[]>([]);
     const [running, setRunning] = useState(false);
+    const [pending_approval, setPendingApproval] =
+        useState<PendingApproval | null>(null);
 
     async function submit(text: string): Promise<void> {
         if (running) {
@@ -58,6 +75,13 @@ export function useAgent(agent: Agent) {
         setCells((old) => [...old, { type: "user", text }]);
         try {
             for await (const event of agent.run_turn(text)) {
+                if (event.msg.type === "exec_approval_request") {
+                    setPendingApproval({
+                        turn_id: event.msg.turn_id,
+                        call_id: event.msg.call_id,
+                        command: event.msg.command,
+                    });
+                }
                 setCells((old) => CellReducer.apply(old, event.msg));
             }
         } catch (error) {
@@ -65,9 +89,32 @@ export function useAgent(agent: Agent) {
                 error instanceof Error ? error.message : String(error);
             setCells((old) => [...old, { type: "error", text: message }]);
         } finally {
+            setPendingApproval(null);
             setRunning(false);
         }
     }
 
-    return { cells, running, submit };
+    function answer(decision: ReviewDecision): void {
+        if (!pending_approval) {
+            return;
+        }
+        if (decision === "denied") {
+            setCells((old) => [
+                ...old,
+                {
+                    type: "notice",
+                    text: `You denied: ${pending_approval.command}`,
+                },
+            ]);
+        }
+        setPendingApproval(null);
+        agent.submit({
+            type: "exec_approval",
+            call_id: pending_approval.call_id,
+            turn_id: pending_approval.turn_id,
+            decision,
+        });
+    }
+
+    return { cells, running, pending_approval, submit, answer };
 }

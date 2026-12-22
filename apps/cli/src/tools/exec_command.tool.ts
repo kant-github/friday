@@ -8,6 +8,8 @@ export default class ExecCommandTool implements Tool {
 
     readonly name: string = "exec_command";
     readonly description = "Runs a command and returns its output.";
+    readonly requires_approval: boolean = true;
+
     readonly input_schema = z.object({
         cmd: z.string().describe("Shell command to execute."),
         workdir: z

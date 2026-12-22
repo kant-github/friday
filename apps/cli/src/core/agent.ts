@@ -1,10 +1,12 @@
-import { streamText, type ModelMessage } from "ai";
+import { streamText } from "ai";
 import ModelClient from "../model/model";
 import History from "../cfg/history/history";
 import type ToolRegistry from "../tools/registry.tool";
 import type { Event, EventMsg } from "./events";
 import ApprovalGate from "./approval_gate";
 import type { Op } from "./op";
+
+type ToolCallOutcome = "done" | "aborted";
 
 export default class Agent {
     static readonly MAX_ROUNDS = 20;
@@ -81,48 +83,27 @@ export default class Agent {
                 });
                 return;
             }
-
+            let aborted: boolean = false;
             for (const tool of tool_calls) {
-                if (this.tool_registry.does_requires_approval(tool.toolName)) {
-                    yield event({
-                        type: "exec_approval_request",
-                        turn_id,
-                        call_id: tool.toolCallId,
-                        command: JSON.stringify(tool.input),
-                    });
-                    await this.approval_gate.wait(tool.toolCallId);
+                if (aborted) {
+                    this.add_tool_result(
+                        tool.toolCallId,
+                        tool.toolName,
+                        "The user aborted this turn, Do not run it.",
+                    );
                 }
-                yield event({
-                    type: "tool_call_begin",
-                    call_id: tool.toolCallId,
-                    tool_name: tool.toolName,
-                    input: tool.input,
-                });
-                const started_at = performance.now();
-                const output = await this.tool_registry.run(
+                const decision = yield* this.handle_tool_call(
+                    turn_id,
+                    tool.toolCallId,
                     tool.toolName,
                     tool.input,
                 );
-                yield event({
-                    type: "tool_call_end",
-                    call_id: tool.toolCallId,
-                    tool_name: tool.toolName,
-                    duration_ms: Math.round(performance.now() - started_at),
-                    output,
-                });
-
-                const tool_message: ModelMessage = {
-                    role: "tool",
-                    content: [
-                        {
-                            type: "tool-result",
-                            toolCallId: tool.toolCallId,
-                            toolName: tool.toolName,
-                            output: { type: "text", value: output },
-                        },
-                    ],
-                };
-                this.history.add_many_messages([tool_message]);
+                if (decision === "aborted") {
+                    aborted = true;
+                }
+            }
+            if (aborted) {
+                yield event({ turn_id, type: "turn_aborted" });
             }
         }
         yield event({
@@ -134,6 +115,83 @@ export default class Agent {
             turn_id,
             last_agent_message: null,
         });
+    }
+
+    private async *handle_tool_call(
+        turn_id: string,
+        call_id: string,
+        tool_name: string,
+        input: unknown,
+    ): AsyncGenerator<Event, ToolCallOutcome> {
+        if (this.tool_registry.does_requires_approval(tool_name)) {
+            yield {
+                id: turn_id,
+                msg: {
+                    type: "exec_approval_request",
+                    turn_id,
+                    call_id,
+                    command: JSON.stringify(input),
+                },
+            };
+            const decision = await this.approval_gate.wait(call_id);
+            if (decision === "denied") {
+                this.add_tool_result(
+                    call_id,
+                    tool_name,
+                    "The user denied this command. Do not run it. Try another way, or ask the user.",
+                );
+                return "done";
+            } else if (decision === "abort") {
+                this.add_tool_result(
+                    call_id,
+                    tool_name,
+                    "The user aborted this turn. Do not run it.",
+                );
+                return "aborted";
+            }
+        }
+
+        yield {
+            id: turn_id,
+            msg: { type: "tool_call_begin", call_id, tool_name, input },
+        };
+        const started_at = performance.now();
+        const output = await this.tool_registry.run(tool_name, input);
+        yield {
+            id: turn_id,
+            msg: {
+                type: "tool_call_end",
+                call_id,
+                tool_name,
+                output,
+                duration_ms: Math.round(performance.now() - started_at),
+            },
+        };
+        this.add_tool_result(call_id, tool_name, output);
+        return "done";
+    }
+
+    private add_tool_result(
+        call_id: string,
+        tool_name: string,
+        output: string,
+    ): void {
+        void this.history.add_many_messages([
+            {
+                role: "tool",
+                content: [
+                    {
+                        type: "tool-result",
+                        toolCallId: call_id,
+                        toolName: tool_name,
+                        output: {
+                            type: "text",
+                            value: output,
+                        },
+                    },
+                ],
+            },
+        ]);
     }
 
     // the terminal will call this and I do not have to worry about this
