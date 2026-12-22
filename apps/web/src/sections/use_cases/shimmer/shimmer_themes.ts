@@ -12,10 +12,10 @@ export type ShimmerThemeName =
 
 const bubbles: ShimmerTheme = {
     palette: {
-        deep: [0.3, 0.5, 0.4],
-        mid: [0.56, 0.73, 0.64],
-        haze: [0.77, 0.87, 0.82],
-        light: [0.91, 0.95, 0.93],
+        deep: [0.373, 0.46, 0.578],
+        mid: [0.618, 0.703, 0.734],
+        haze: [0.811, 0.853, 0.872],
+        light: [0.925, 0.943, 0.952],
     },
     shape: `
     vec2 warp = vec2(
@@ -51,10 +51,10 @@ const bubbles: ShimmerTheme = {
 
 const aurora: ShimmerTheme = {
     palette: {
-        deep: [0.06, 0.26, 0.16],
-        mid: [0.15, 0.42, 0.28],
-        haze: [0.47, 0.68, 0.57],
-        light: [0.8, 0.9, 0.85],
+        deep: [0.177, 0.208, 0.328],
+        mid: [0.281, 0.36, 0.489],
+        haze: [0.551, 0.643, 0.701],
+        light: [0.847, 0.881, 0.898],
     },
     shape: `
     vec2 warp = vec2(
@@ -77,10 +77,10 @@ const aurora: ShimmerTheme = {
 
 const swirl: ShimmerTheme = {
     palette: {
-        deep: [0.08, 0.4, 0.27],
-        mid: [0.18, 0.61, 0.43],
-        haze: [0.44, 0.76, 0.6],
-        light: [0.84, 0.94, 0.89],
+        deep: [0.259, 0.328, 0.455],
+        mid: [0.426, 0.517, 0.627],
+        haze: [0.61, 0.697, 0.727],
+        light: [0.895, 0.92, 0.932],
     },
     shape: `
     vec2 warp = vec2(
@@ -110,10 +110,10 @@ const swirl: ShimmerTheme = {
 
 const ripples: ShimmerTheme = {
     palette: {
-        deep: [0.08, 0.31, 0.185],
-        mid: [0.17, 0.445, 0.29],
-        haze: [0.65, 0.715, 0.68],
-        light: [0.93, 0.942, 0.935],
+        deep: [0.207, 0.253, 0.375],
+        mid: [0.301, 0.384, 0.512],
+        haze: [0.632, 0.714, 0.744],
+        light: [0.924, 0.942, 0.951],
     },
     shape: `
     vec2 warp = vec2(
@@ -176,10 +176,10 @@ const prism: ShimmerTheme = {
 
 const moss: ShimmerTheme = {
     palette: {
-        deep: [0.08, 0.31, 0.185],
-        mid: [0.17, 0.445, 0.29],
-        haze: [0.58, 0.69, 0.63],
-        light: [0.78, 0.84, 0.805],
+        deep: [0.207, 0.253, 0.375],
+        mid: [0.301, 0.384, 0.512],
+        haze: [0.588, 0.679, 0.715],
+        light: [0.786, 0.833, 0.855],
     },
     shape: `
     vec2 warp = vec2(

@@ -23,7 +23,7 @@ export function HeroSection() {
         >
             <HeroBackdropGate>
                 <HeroBackdropIntro delay={entry_timeline.backdrop}>
-                    <ShimmerBackdrop palette="green" />
+                    <ShimmerBackdrop palette="dusk" grain={0.5} grain_contrast={2.5} />
                 </HeroBackdropIntro>
             </HeroBackdropGate>
             <HeroShrink className="flex flex-1 flex-col will-change-transform">

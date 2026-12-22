@@ -25,11 +25,11 @@ const palettes: Record<ArtPalette, [string, string, string, string]> = {
     mist: ["#c3c9cf", "#f5f6f7", "#8f99a3", "#dde1e5"],
     night: ["#1d2733", "#4a5d73", "#0b0f14", "#2c3a4a"],
     moss: ["#8fa386", "#e4ead9", "#4b5d45", "#b8c7a7"],
-    pine: ["#173d2d", "#2a6b4a", "#3d7a5c", "#1f4f3a"],
-    mint: ["#a3c7b3", "#e3ece7", "#8fb9a3", "#c5d9cf"],
-    fern: ["#2a6b4a", "#5a9478", "#7fae96", "#3f8262"],
-    spruce: ["#081a13", "#173d2d", "#1f4f3a", "#0f2a1f"],
-    emerald: ["#14503a", "#2f9b6e", "#6fc199", "#1f7a55"],
+    pine: ["#2c3352", "#485d7e", "#576d8c", "#374463"],
+    mint: ["#b0c1c8", "#e5ebee", "#9db3ba", "#cbd6db"],
+    fern: ["#485d7e", "#7189a4", "#8fa6b4", "#5e7492"],
+    spruce: ["#1b1320", "#2c3352", "#374463", "#20223b"],
+    emerald: ["#364261", "#6d84a0", "#9ab1b9", "#516686"],
 };
 
 type MediaArtProps = {

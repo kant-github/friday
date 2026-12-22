@@ -1,12 +1,14 @@
 import { shimmer_frame } from "./shimmer_frame";
 
-export type ShimmerPalette = "green" | "blue" | "neutral";
+export type ShimmerPalette = "green" | "blue" | "neutral" | "dusk";
 
 type PaletteColors = {
     deep: string;
     sky: string;
     haze: string;
     cloud: string;
+    abyss?: string;
+    corner_shade?: string;
 };
 
 const palettes: Record<ShimmerPalette, PaletteColors> = {
@@ -21,6 +23,14 @@ const palettes: Record<ShimmerPalette, PaletteColors> = {
         sky: "0.150, 0.360, 0.680",
         haze: "0.640, 0.725, 0.840",
         cloud: "0.930, 0.948, 0.972",
+    },
+    dusk: {
+        deep: "0.158, 0.158, 0.280",
+        sky: "0.352, 0.417, 0.506",
+        haze: "0.499, 0.579, 0.639",
+        cloud: "0.561, 0.665, 0.691",
+        abyss: "0.120, 0.060, 0.085",
+        corner_shade: "1.25",
     },
     neutral: {
         deep: "0.340, 0.340, 0.345",
@@ -46,6 +56,8 @@ const vec3 deep = vec3(${colors.deep});
 const vec3 sky_tone = vec3(${colors.sky});
 const vec3 haze = vec3(${colors.haze});
 const vec3 cloud_white = vec3(${colors.cloud});
+const vec3 abyss = vec3(${colors.abyss ?? colors.deep});
+const float corner_shade = ${colors.corner_shade ?? "0.0"};
 
 float hash(vec2 p) {
     p = fract(p * vec2(123.34, 456.21));
@@ -95,7 +107,9 @@ void main() {
     cover += (0.35 - frame.y) * 0.10;
     cover -= smoothstep(0.60, 1.0, frame.x) * smoothstep(0.35, 0.95, frame.y) * 1.0;
     cover += smoothstep(0.30, 0.0, frame.x) * smoothstep(0.55, 1.0, frame.y) * 0.30;
-    vec3 sky = mix(deep, sky_tone, smoothstep(0.0, 0.42, cover));
+    cover -= smoothstep(0.38, 1.0, frame.x) * (1.0 - smoothstep(0.0, 0.62, frame.y)) * corner_shade;
+    vec3 floor_tone = mix(abyss, deep, smoothstep(-0.55, -0.05, cover));
+    vec3 sky = mix(floor_tone, sky_tone, smoothstep(0.0, 0.42, cover));
     vec3 color = mix(sky, haze, smoothstep(0.36, 0.56, cover));
     color = mix(color, cloud_white, smoothstep(0.50, 0.74, cover));
     gl_FragColor = vec4(color, 1.0);
