@@ -261,6 +261,43 @@
     --leading: var(--type-micro-leading);
 }
 
+@utility showcase-card {
+    --card-local: clamp(
+        0,
+        (var(--showcase-scrolled, -1) - var(--card-start)) / var(--card-span),
+        var(--card-exit)
+    );
+    transform: translateY(
+        calc(
+            (var(--card-enter) - var(--card-travel) * var(--card-local)) * 100vh
+        )
+    );
+    @supports (animation-timeline: view()) {
+        animation: showcase-card-travel linear both;
+        animation-timeline: --showcase;
+        animation-range: exit-crossing calc(var(--card-start) * 100vh)
+            exit-crossing
+            calc(
+                (var(--card-start) + var(--card-span) * var(--card-exit)) *
+                    100vh
+            );
+    }
+}
+
+@keyframes showcase-card-travel {
+    from {
+        transform: translateY(calc(var(--card-enter) * 100vh));
+    }
+    to {
+        transform: translateY(
+            calc(
+                (var(--card-enter) - var(--card-travel) * var(--card-exit)) *
+                    100vh
+            )
+        );
+    }
+}
+
 @utility grain {
     background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='256' height='256'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='1 0 0 0 0 1 0 0 0 0 1 0 0 0 0 0 0 0 0 1'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
     background-size: 256px auto;

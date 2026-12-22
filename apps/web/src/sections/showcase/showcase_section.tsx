@@ -1,7 +1,7 @@
 "use client";
 
-import { useMemo, useRef } from "react";
-import { motion, useScroll, useTransform } from "motion/react";
+import { useEffect, useMemo, useRef } from "react";
+import { motion } from "motion/react";
 import { Dot } from "@/components/marks/dot";
 import { line_background } from "@/components/marks/line_fade";
 import { MarkLabel } from "@/components/marks/mark_label";
@@ -12,6 +12,8 @@ import { stagger_variants } from "@/lib/motion_variants";
 import { section_timing } from "@/lib/section_motion";
 import { site } from "@/lib/site";
 import { ShowcaseCard, type ShowcaseItem } from "./showcase_card";
+import { ShowcaseProbe } from "./showcase_probe";
+import { TrackScroll } from "./track_scroll";
 
 const track_screens = 2.8;
 const label = "Inside the harness";
@@ -56,25 +58,27 @@ const cross_class =
 
 export function ShowcaseSection() {
     const track_ref = useRef<HTMLDivElement>(null);
-    const { scrollYProgress } = useScroll({
-        target: track_ref,
-        offset: ["start end", "end start"],
-    });
-    const scrolled = useTransform(
-        scrollYProgress,
-        (value) => value * (track_screens + 1) - 1,
-    );
+    useEffect(() => {
+        const track = track_ref.current;
+        if (!track) {
+            return;
+        }
+        const track_scroll = new TrackScroll(track, track_screens);
+        track_scroll.start();
+        return () => track_scroll.dispose();
+    }, []);
     const title_variants = useMemo(
         () => stagger_variants(section_timing.title_stagger, 0),
         [],
     );
     return (
         <section id="showcase" className="relative -mb-[30vh] w-full min-w-0">
+            <ShowcaseProbe track_ref={track_ref} screens={track_screens} />
             <div
                 ref={track_ref}
                 role="region"
                 aria-label={label}
-                className="relative h-[280vh] w-full"
+                className="relative h-[280vh] w-full [view-timeline-name:--showcase]"
             >
                 <div className="sticky top-0 grid min-h-screen grid-cols-1 grid-rows-1 place-items-center overflow-hidden">
                     <div
@@ -123,7 +127,6 @@ export function ShowcaseSection() {
                                     key={item.id}
                                     item={item}
                                     index={index}
-                                    scrolled={scrolled}
                                 />
                             ))}
                         </div>

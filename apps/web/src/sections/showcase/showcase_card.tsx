@@ -1,7 +1,6 @@
 "use client";
 
 import { useMemo } from "react";
-import { motion, useTransform, type MotionValue } from "motion/react";
 import { Button } from "@/components/ui/button";
 import { Text } from "@/components/ui/text";
 import { ShimmerBackdrop } from "@/sections/use_cases/shimmer/shimmer_backdrop";
@@ -25,7 +24,6 @@ export type ShowcaseItem = {
 type ShowcaseCardProps = {
     item: ShowcaseItem;
     index: number;
-    scrolled: MotionValue<number>;
 };
 
 const slot_class: Record<ShowcaseSlot, string> = {
@@ -37,16 +35,15 @@ const slot_class: Record<ShowcaseSlot, string> = {
 const card_shadow =
     "shadow-[0_0_0_0.5px_rgb(0_0_0/10%),4px_8px_16px_-6px_rgb(0_0_0/8%),12px_28px_56px_-18px_rgb(0_0_0/16%)]";
 
-export function ShowcaseCard({ item, index, scrolled }: ShowcaseCardProps) {
+export function ShowcaseCard({ item, index }: ShowcaseCardProps) {
     const path = useMemo(() => new CardPath(index), [index]);
-    const y = useTransform(scrolled, (value) => path.y(value));
     return (
-        <motion.div
+        <div
             className={cn(
-                "absolute top-0 left-[calc(50%-var(--card-w)/2)] w-(--card-w) will-change-transform [--card-w:min(443px,calc(100%-2rem))]",
+                "absolute top-0 left-[calc(50%-var(--card-w)/2)] w-(--card-w) showcase-card will-change-transform [--card-w:min(443px,calc(100%-2rem))]",
                 slot_class[item.slot],
             )}
-            style={{ y, zIndex: 10 + index }}
+            style={{ ...path.style(), zIndex: 10 + index }}
         >
             <article
                 className={cn(
@@ -77,6 +74,6 @@ export function ShowcaseCard({ item, index, scrolled }: ShowcaseCardProps) {
                     </Button>
                 </div>
             </article>
-        </motion.div>
+        </div>
     );
 }

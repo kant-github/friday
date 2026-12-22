@@ -1,3 +1,5 @@
+import type { CSSProperties } from "react";
+
 const first_start = -0.254;
 const start_step = 0.576;
 const span = 0.96;
@@ -12,9 +14,13 @@ export class CardPath {
         this.start = first_start + start_step * index;
     }
 
-    y(scrolled: number): string {
-        const raw = (scrolled - this.start) / span;
-        const local = Math.min(exit_at, Math.max(0, raw));
-        return `${(enter_from - travel * local) * 100}vh`;
+    style(): CSSProperties {
+        return {
+            "--card-start": this.start,
+            "--card-span": span,
+            "--card-enter": enter_from,
+            "--card-travel": travel,
+            "--card-exit": exit_at,
+        } as CSSProperties;
     }
 }
