@@ -4,13 +4,14 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 export const button_variants = cva(
-    "inline-flex w-fit shrink-0 items-center justify-center whitespace-nowrap rounded-full outline-none transition-[background-color,color,box-shadow,border-color,backdrop-filter,opacity,transform] duration-150 ease-standard focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40",
+    "inline-flex w-fit shrink-0 items-center justify-center whitespace-nowrap rounded-full outline-none transition-[background-color,color,box-shadow,border-color,backdrop-filter,filter,opacity,transform] duration-150 ease-standard focus-visible:ring-2 focus-visible:ring-ring active:scale-[0.98] disabled:pointer-events-none disabled:opacity-40",
     {
         variants: {
             variant: {
-                light: "bg-white text-black shadow-card hover:bg-hover-light",
-                dark: "bg-black text-white hover:bg-hover-dark",
-                glass: "bg-white/15 text-white backdrop-blur-[16px] hover:bg-white/25",
+                light: "bg-white bg-linear-to-b from-white to-[#f8f7f5] text-black shadow-[0_0_0_0.5px_rgb(0_0_0/12.5%),0_1px_1px_rgb(0_0_0/4%)] hover:from-[#faf9f8] hover:to-[#f1efec]",
+                dark: "bg-black bg-linear-to-b from-[#2e2b28] to-black text-white shadow-[inset_0_1px_0_rgb(255_255_255/14%)] hover:from-[#45413c] hover:to-[#1c1a18]",
+                glass: "bg-white/12 bg-linear-to-b from-white/8 to-white/0 text-white shadow-[inset_0_1px_0_rgb(255_255_255/10%)] backdrop-blur-[16px] hover:bg-white/20",
+                soft: "bg-stone bg-linear-to-b from-[#faf9f7] to-[#eae6e2] text-black shadow-[inset_0_0_0_0.5px_rgb(0_0_0/8%)] hover:from-[#f3f1ee] hover:to-[#e2ded9]",
                 ghost: "text-current hover:bg-black/5",
             },
             size: {

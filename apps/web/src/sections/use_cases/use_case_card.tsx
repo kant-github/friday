@@ -20,6 +20,7 @@ export type UseCase = {
     metric: string;
     href: string;
     theme?: ShimmerThemeName;
+    streaks?: "forward" | "mirrored";
     scene?: "browser" | "guide" | "connector";
     scene_title?: string;
     scene_leaves?: string[];

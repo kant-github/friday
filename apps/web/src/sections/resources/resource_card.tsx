@@ -1,14 +1,13 @@
-import { MediaArt } from "@/components/ui/media_art";
+import { ShimmerBackdrop } from "@/components/shader/shimmer_backdrop";
+import type { ShimmerPalette } from "@/components/shader/shimmer_source_shader";
 import { cn } from "@/lib/utils";
-import type { ArtPalette } from "@/components/ui/media_art";
 
 export type Resource = {
     id: string;
     title: string;
     footer: string;
     href: string;
-    palette: ArtPalette;
-    seed: number;
+    palette: ShimmerPalette;
     dark_text?: boolean;
 };
 
@@ -21,7 +20,7 @@ const hole_class =
     "absolute left-[4.2cqw] size-[3px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#1c1917]";
 
 export function ResourceCard({ item, featured = false }: ResourceCardProps) {
-    const text_class = item.dark_text ? "text-[#173d2d]" : "text-white/90";
+    const text_class = item.dark_text ? "text-[#1c1b30]" : "text-white/90";
     return (
         <>
             <div
@@ -32,12 +31,13 @@ export function ResourceCard({ item, featured = false }: ResourceCardProps) {
                         : "h-60 rounded-l-[0.625rem] sm:h-[18.5rem]",
                 )}
             >
-                <MediaArt
-                    palette={item.palette}
-                    seed={item.seed}
-                    noise={0.2}
-                    className="size-full rounded-[inherit]"
-                >
+                <div className="relative isolate size-full overflow-hidden rounded-[inherit] [transform:translateZ(0)]">
+                    <ShimmerBackdrop
+                        palette={item.palette}
+                        dim={0.04}
+                        grain={0.4}
+                        grain_contrast={1.8}
+                    />
                     <div className="absolute inset-0 [container-type:size]">
                         <span className="absolute inset-y-0 left-[8.4cqw] w-px bg-white/22 shadow-[1px_0_0_rgb(0_0_0/5%)]" />
                         <span className={cn(hole_class, "top-[26%]")} />
@@ -59,7 +59,7 @@ export function ResourceCard({ item, featured = false }: ResourceCardProps) {
                             {item.footer}
                         </span>
                     </div>
-                </MediaArt>
+                </div>
                 <div className="absolute inset-0 z-[3] rounded-[inherit] shadow-[inset_0_0_0_0.5px_rgb(0_0_0/7.5%)]" />
             </div>
             <a

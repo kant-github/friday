@@ -17,6 +17,7 @@ import { UseCaseCard, type UseCase } from "./use_case_card";
 import { BrowserStoryVisual } from "./browser_story/browser_story_visual";
 import { ConnectorTreeVisual } from "./connector_tree/connector_tree_visual";
 import { GuideBookVisual } from "./guide_book/guide_book_visual";
+import { ShimmerBackdrop as StreakBackdrop } from "@/components/shader/shimmer_backdrop";
 import { ShimmerBackdrop } from "./shimmer/shimmer_backdrop";
 import { TextCard, type TextFeature } from "./text_card";
 import { Crosshair } from "@/components/separators/crosshair";
@@ -51,7 +52,7 @@ const figma_card: UseCase = {
     tool: { name: "figma connector", availability: "coming" },
     metric: "Frames, layers, and styles",
     href: "#how-it-works",
-    theme: "moss",
+    streaks: "mirrored",
     scene: "connector",
     scene_title: "Figma",
     scene_leaves: ["Frames", "Layers", "Styles"],
@@ -64,7 +65,7 @@ const install_card: UseCase = {
     tool: { name: "curl", availability: "live" },
     metric: install_note,
     href: "#install",
-    theme: "ripples",
+    streaks: "forward",
     command: install_tokens,
 };
 
@@ -74,7 +75,22 @@ const entries: FeatureEntry[] = [
     { kind: "media", use_case: design_card },
 ];
 
+const streak_classes = {
+    forward: "",
+    mirrored: "-scale-x-100 -scale-y-100",
+};
+
 function card_background(use_case: UseCase) {
+    if (use_case.streaks) {
+        return (
+            <StreakBackdrop
+                palette="dusk"
+                grain={0.4}
+                grain_contrast={1.8}
+                className={streak_classes[use_case.streaks]}
+            />
+        );
+    }
     if (use_case.theme) {
         return (
             <ShimmerBackdrop

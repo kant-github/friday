@@ -4,6 +4,7 @@ import { useMemo } from "react";
 import { motion, type Variants } from "motion/react";
 import { motion_presets } from "@/lib/motion_presets";
 import { cn } from "@/lib/utils";
+import { Button } from "./button";
 import { CopyIconSwap } from "./copy_icon_swap";
 import { useCopyText } from "./use_copy_text";
 
@@ -77,12 +78,12 @@ const tone_classes = {
     light: {
         shell: "bg-white text-ink shadow-card",
         prompt: "text-muted",
-        button: "bg-stone hover:bg-[#ebe8e4]",
+        button: "soft",
     },
     dark: {
         shell: "bg-white/10 text-white ring-1 ring-white/15 backdrop-blur-md",
         prompt: "text-white/45",
-        button: "bg-white/10 hover:bg-white/20",
+        button: "glass",
     },
 } as const;
 
@@ -132,17 +133,15 @@ export function InstallCommand({
                 {install_command}
             </motion.code>
             <motion.span variants={variants.button} className="flex shrink-0">
-                <button
-                    type="button"
+                <Button
+                    variant={classes.button}
+                    size="xs"
+                    icon_only
+                    label={copied ? copied_label : copy_label}
                     onClick={copy}
-                    aria-label={copied ? copied_label : copy_label}
-                    className={cn(
-                        "grid size-8 shrink-0 place-items-center rounded-full transition-[background-color,transform] duration-150 ease-standard outline-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.96]",
-                        classes.button,
-                    )}
                 >
                     <CopyIconSwap copied={copied} />
-                </button>
+                </Button>
             </motion.span>
         </motion.div>
     );

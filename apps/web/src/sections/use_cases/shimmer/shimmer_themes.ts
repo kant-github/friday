@@ -110,10 +110,10 @@ const swirl: ShimmerTheme = {
 
 const ripples: ShimmerTheme = {
     palette: {
-        deep: [0.207, 0.253, 0.375],
-        mid: [0.301, 0.384, 0.512],
-        haze: [0.632, 0.714, 0.744],
-        light: [0.924, 0.942, 0.951],
+        deep: [0.125, 0.125, 0.212],
+        mid: [0.341, 0.408, 0.576],
+        haze: [0.42, 0.522, 0.69],
+        light: [0.69, 0.765, 0.785],
     },
     shape: `
     vec2 warp = vec2(
@@ -176,10 +176,10 @@ const prism: ShimmerTheme = {
 
 const moss: ShimmerTheme = {
     palette: {
-        deep: [0.207, 0.253, 0.375],
-        mid: [0.301, 0.384, 0.512],
-        haze: [0.588, 0.679, 0.715],
-        light: [0.786, 0.833, 0.855],
+        deep: [0.125, 0.125, 0.212],
+        mid: [0.341, 0.408, 0.576],
+        haze: [0.42, 0.522, 0.69],
+        light: [0.69, 0.765, 0.785],
     },
     shape: `
     vec2 warp = vec2(

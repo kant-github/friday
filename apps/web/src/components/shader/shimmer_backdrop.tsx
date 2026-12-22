@@ -17,6 +17,11 @@ const fallback_classes: Record<ShimmerPalette, string> = {
     green: "bg-[radial-gradient(40%_70%_at_22%_45%,#1f4f3a,transparent_70%),radial-gradient(45%_60%_at_70%_40%,#e6ece9,transparent_70%),linear-gradient(115deg,#2a6b4a_0%,#6fa088_45%,#d9e1dd_70%,#b7cfc3_100%)]",
     blue: "bg-[radial-gradient(40%_70%_at_22%_45%,#1f4f7a,transparent_70%),radial-gradient(45%_60%_at_70%_40%,#e6e9ec,transparent_70%),radial-gradient(35%_50%_at_95%_20%,#3c6a92,transparent_70%),linear-gradient(115deg,#2a5b86_0%,#6f8ea8_45%,#d9dde1_70%,#b7c4cf_100%)]",
     dusk: "bg-[radial-gradient(40%_70%_at_22%_45%,#1c1b30,transparent_70%),radial-gradient(45%_60%_at_70%_40%,#98afb7,transparent_70%),radial-gradient(35%_50%_at_95%_20%,#4a5f80,transparent_70%),linear-gradient(115deg,#262b49_0%,#4a5f80_45%,#7a92ac_70%,#98afb7_100%)]",
+    pearl: "bg-[linear-gradient(115deg,#7a92ac_0%,#98afb7_40%,#c3d0d6_70%,#e6ecef_100%)]",
+    mist: "bg-[linear-gradient(115deg,#3d4f72_0%,#5c7694_40%,#7a92ac_70%,#98afb7_100%)]",
+    slate: "bg-[linear-gradient(115deg,#262b49_0%,#3d4f72_40%,#5c7694_70%,#7a92ac_100%)]",
+    indigo: "bg-[linear-gradient(115deg,#1c1b30_0%,#262b49_40%,#3d4f72_70%,#5c7694_100%)]",
+    midnight: "bg-[linear-gradient(115deg,#120e1a_0%,#1c1b30_40%,#262b49_70%,#3d4f72_100%)]",
     neutral:
         "bg-[radial-gradient(40%_70%_at_22%_45%,#575758,transparent_70%),radial-gradient(45%_60%_at_70%_40%,#eeeeef,transparent_70%),radial-gradient(35%_50%_at_95%_20%,#878788,transparent_70%),linear-gradient(115deg,#6b6b6c_0%,#9a9a9b_45%,#dcdcdd_70%,#c2c2c3_100%)]",
 };

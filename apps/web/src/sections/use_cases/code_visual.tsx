@@ -1,6 +1,7 @@
 "use client";
 
 import { Fragment } from "react";
+import { Button } from "@/components/ui/button";
 import { CopyIconSwap } from "@/components/ui/copy_icon_swap";
 import { useCopyText } from "@/components/ui/use_copy_text";
 
@@ -40,14 +41,15 @@ export function CodeVisual({
                         </Fragment>
                     ))}
                 </code>
-                <button
-                    type="button"
-                    className="grid size-8 flex-none place-items-center rounded-full bg-stone text-black transition-[background-color,transform] duration-150 ease-standard outline-none hover:bg-[#ebe8e4] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-blue-600 active:scale-[0.96]"
-                    aria-label={copied ? copied_label : copy_label}
+                <Button
+                    variant="soft"
+                    size="xs"
+                    icon_only
+                    label={copied ? copied_label : copy_label}
                     onClick={copy}
                 >
                     <CopyIconSwap copied={copied} />
-                </button>
+                </Button>
             </div>
         </div>
     );

@@ -1,6 +1,15 @@
 import { shimmer_frame } from "./shimmer_frame";
 
-export type ShimmerPalette = "green" | "blue" | "neutral" | "dusk";
+export type ShimmerPalette = 
+    | "green"
+    | "blue"
+    | "neutral"
+    | "dusk"
+    | "pearl"
+    | "mist"
+    | "slate"
+    | "indigo"
+    | "midnight";
 
 type PaletteColors = {
     deep: string;
@@ -31,6 +40,36 @@ const palettes: Record<ShimmerPalette, PaletteColors> = {
         cloud: "0.561, 0.665, 0.691",
         abyss: "0.120, 0.060, 0.085",
         corner_shade: "1.25",
+    },
+    pearl: {
+        deep: "0.505, 0.563, 0.628",
+        sky: "0.585, 0.656, 0.682",
+        haze: "0.720, 0.790, 0.820",
+        cloud: "0.860, 0.900, 0.915",
+    },
+    mist: {
+        deep: "0.308, 0.362, 0.459",
+        sky: "0.418, 0.479, 0.549",
+        haze: "0.505, 0.563, 0.628",
+        cloud: "0.585, 0.656, 0.682",
+    },
+    slate: {
+        deep: "0.213, 0.237, 0.368",
+        sky: "0.308, 0.362, 0.459",
+        haze: "0.418, 0.479, 0.549",
+        cloud: "0.505, 0.563, 0.628",
+    },
+    indigo: {
+        deep: "0.177, 0.170, 0.298",
+        sky: "0.213, 0.237, 0.368",
+        haze: "0.308, 0.362, 0.459",
+        cloud: "0.418, 0.479, 0.549",
+    },
+    midnight: {
+        deep: "0.145, 0.110, 0.211",
+        sky: "0.177, 0.170, 0.298",
+        haze: "0.213, 0.237, 0.368",
+        cloud: "0.308, 0.362, 0.459",
     },
     neutral: {
         deep: "0.340, 0.340, 0.345",
